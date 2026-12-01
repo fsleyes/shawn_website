@@ -123,6 +123,9 @@ h1, h2 { margin: 0; font-weight: 400; }
   display: flex;
   align-items: flex-end;
 }
+/* The hero opens the photo viewer at photo 1 (the Scroll arrow keeps its pointer) */
+.hero--viewable { cursor: zoom-in; }
+.hero--viewable .hero__scroll { cursor: pointer; }
 .hero__img {
   position: absolute;
   inset: 0;
@@ -174,6 +177,9 @@ h1, h2 { margin: 0; font-weight: 400; }
   margin: 0 auto;
   padding: clamp(70px, 12vw, 150px) var(--pad) clamp(40px, 8vw, 90px);
 }
+/* With an even photo count the last photo sits in the dropped right column, so give it
+   room to clear the divider above Contact (the drop is a transform, not layout). */
+.work--even { padding-bottom: calc(clamp(30px, 9vw, 120px) + clamp(40px, 8vw, 90px)); }
 /* Staggered grid: right column drops down for rhythm. */
 .gallery {
   display: grid;
@@ -292,7 +298,7 @@ h1, h2 { margin: 0; font-weight: 400; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(18, 16, 13, 0.94);
+  background: #12100d;
   opacity: 0;
   transition: opacity 0.4s var(--ease);
 }
@@ -411,9 +417,6 @@ h1, h2 { margin: 0; font-weight: 400; }
   line-height: 1;
   text-shadow: 0 2px 40px rgba(0,0,0,0.35);
 }
-.cat-hero__meta {
-  font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.9;
-}
 .cat-hero__cta {
   font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
   border-bottom: 1px solid rgba(255,255,255,0.55); padding-bottom: 4px;
@@ -448,6 +451,30 @@ h1, h2 { margin: 0; font-weight: 400; }
   align-items: start;
 }
 .projects .project:nth-child(even) { transform: translateY(clamp(30px, 9vw, 120px)); }
+/* Same as .work--even: an even count puts the last tile in the dropped column */
+.projects--even { padding-bottom: calc(clamp(30px, 9vw, 120px) + clamp(30px, 5vw, 60px)); }
+
+/* Home "Selected Work": three across, only the middle column drops for rhythm */
+.projects--selected {
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.6vw, 44px);
+  padding-bottom: clamp(70px, 11vw, 150px);
+}
+.projects--selected .project:nth-child(even) { transform: none; }
+.projects--selected .project:nth-child(3n + 2) { transform: translateY(clamp(18px, 4.5vw, 64px)); }
+
+/* Home "All work": the three category tiles, shorter than a full hero */
+.browse-label {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--pad) 18px;
+}
+/* Height follows width (not viewport height) so the photo crop is the same shape on
+   every screen; a vh-based height made wide windows crop the Portraits figure's head. */
+.browse .cat-hero { height: clamp(300px, 36vw, 80vh); min-height: 300px; }
+/* Titles sit at the bottom of every tile so the subject of the photo stays clear */
+.browse .cat-hero__content { justify-content: flex-end; padding-bottom: clamp(22px, 3.4vw, 48px); }
+
 .project { display: block; }
 .project__frame { position: relative; overflow: hidden; background: var(--bg-2); }
 .project__img {
@@ -468,10 +495,6 @@ h1, h2 { margin: 0; font-weight: 400; }
   font-size: clamp(1rem, 2.2vw, 1.35rem);
   letter-spacing: 0;
   line-height: 1.1;
-}
-.project__meta {
-  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--muted); white-space: nowrap;
 }
 
 /* =============================================================
@@ -502,17 +525,33 @@ h1, h2 { margin: 0; font-weight: 400; }
   .gallery .shot:nth-child(even) { transform: none; }
   .hero { height: 82vh; }
   .site-footer { flex-direction: column; gap: 10px; text-align: center; }
-  .site-header { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .nav { flex-wrap: wrap; gap: 14px 18px; font-size: 12px; letter-spacing: 0.1em; }
+  /* One-row header on phones: only two nav items, so name + nav fit side by side */
+  .site-header { padding: 14px var(--pad); gap: 12px; }
+  .wordmark { font-size: 16px; }
+  .nav { gap: 16px; font-size: 11px; letter-spacing: 0.08em; }
+  /* No stagger on phones, so no extra room is needed below the last photo */
+  .work--even { padding-bottom: clamp(40px, 8vw, 90px); }
   /* Category project grid → single column, no stagger */
   .projects { grid-template-columns: 1fr; gap: 30px; }
+  .projects--even { padding-bottom: clamp(50px, 9vw, 110px); }
   .projects .project:nth-child(even) { transform: none; }
+  /* Selected Work stays two-across on phones so it doesn't become a 3-screen scroll */
+  .projects--selected { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+  .projects--selected .project:nth-child(3n + 2) { transform: none; }
+  .projects--selected .project__label { margin-top: 10px; }
+  .projects--selected .project__title { font-size: 0.95rem; }
   .cat-hero { height: 66vh; min-height: 340px; }
+  .browse .cat-hero { height: 44vh; min-height: 260px; }
 }
 
 /* Very narrow screens: shrink the nav so all items fit on one row. */
 @media (max-width: 430px) {
-  .nav { font-size: 11px; letter-spacing: 0.07em; gap: 13px; }
+  .nav { letter-spacing: 0.06em; gap: 12px; }
+}
+/* Smallest phones (320px): tighten a little more so the margins stay even */
+@media (max-width: 340px) {
+  .wordmark { font-size: 14px; }
+  .nav { font-size: 10px; letter-spacing: 0.04em; gap: 10px; }
 }
 
 /* Respect reduced-motion preferences. */

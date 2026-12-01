@@ -7,7 +7,7 @@ photos run caption-free and stand on their own.
 ## Structure (3 tiers)
 
 ```
-index.html               Photography overview — 3 category hero sections
+index.html               Home — "Selected Work" grid of 6 project covers, then 3 category tiles
 portraits.html           Category — grid of project covers
 travel.html              Category
 misc.html                Category
@@ -20,7 +20,8 @@ assets/thumb/            smaller images for the grids
 photos/<category>/<shoot>/   your original full-res files (not served)
 ```
 
-Navigation: one **Photography** nav item → the overview. Each overview section is
+Navigation: one **Photography** nav item → the home page. The Selected Work covers
+link straight to projects (set by `SELECTED` in `generate.py`); each "All work" tile is
 a clickable hero shot → its category page → a project → the gallery. Every page
 carries a Contact section and footer; project pages show a breadcrumb.
 
@@ -51,9 +52,12 @@ then run:
 python3 generate.py
 ```
 
-`images` order == display order in the grid and lightbox — reorder that list to
-re-sequence a project. `cover` is the tile shown on the category page; `hero` is
-the full-bleed image at the top of the project page.
+`images` order == display order in the viewer — reorder that list to re-sequence a
+project. The first image **is** the hero: it is shown once, full-bleed at the top of the
+project page, and the grid below shows the rest (so no photo appears twice). Clicking the
+hero opens the viewer at photo 1 so its full frame can be seen. `hero` must equal
+`images[0]` (the generator checks) and `hero_pos` is its crop focal point. `cover` is the
+separate tile shown on the category page and in Selected Work.
 
 ## Adding a shoot
 
@@ -84,6 +88,9 @@ the full-bleed image at the top of the project page.
 - **Grid crop:** grid thumbnails are a uniform 4:5 crop for a consistent wall;
   the lightbox always shows the full frame. Landscape shots (a few in Iceland /
   Dunes) are center-cropped in the grid only.
+- **Unused images:** a project's `images` list is what ships on the site. Seven Dunes
+  frames (06, 08, 11, 12, 15, 17, 04) were cut as near-duplicates but their files are
+  still in `assets/` — add an id back to the list to restore it.
 - Colors and fonts are CSS variables at the top of `styles.css`.
 
 ## Deploy

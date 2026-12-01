@@ -26,6 +26,7 @@
   }
 
   /* ---------- lightbox ---------- */
+  var heroEl = document.querySelector(".hero[data-full]");
   var shots = Array.prototype.slice.call(document.querySelectorAll(".shot"));
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
@@ -34,16 +35,25 @@
   var btnPrev = document.getElementById("lb-prev");
   var btnNext = document.getElementById("lb-next");
 
-  if (!lightbox || shots.length === 0) return;
+  if (!lightbox || (!heroEl && shots.length === 0)) return;
 
-  // Build a list of {src, alt} from the gallery figures.
-  var slides = shots.map(function (fig) {
+  // Build a list of {src, alt}: the hero is photo 1, then the gallery figures in order.
+  var slides = [];
+  if (heroEl) {
+    var heroImg = heroEl.querySelector(".hero__img");
+    slides.push({
+      src: heroEl.getAttribute("data-full"),
+      alt: heroImg ? heroImg.getAttribute("alt") : ""
+    });
+  }
+  shots.forEach(function (fig) {
     var img = fig.querySelector("img");
-    return {
+    slides.push({
       src: fig.getAttribute("data-full"),
       alt: img ? img.getAttribute("alt") : ""
-    };
+    });
   });
+  var offset = heroEl ? 1 : 0;   // gallery figure i is slide i + offset
 
   var current = 0;
   var lastFocused = null;
@@ -96,8 +106,16 @@
   function prev() { current = (current - 1 + slides.length) % slides.length; render(); }
 
   shots.forEach(function (fig, i) {
-    fig.addEventListener("click", function () { open(i); });
+    fig.addEventListener("click", function () { open(i + offset); });
   });
+
+  // Clicking the hero opens photo 1; the "Scroll" arrow keeps its own job.
+  if (heroEl) {
+    heroEl.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".hero__scroll")) return;
+      open(0);
+    });
+  }
 
   btnClose.addEventListener("click", close);
   btnNext.addEventListener("click", next);
