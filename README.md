@@ -8,7 +8,7 @@ photos run caption-free and stand on their own.
 
 ```
 index.html               Projects (home) — the zine sequences, nothing else
-<project>.html           please-be-seated, scenic-area, general-public — title, spreads, "Next project"
+<project>.html           please-be-seated, scenic-area, general-public — title, then the spreads
 archive.html             Archive — "Selected Work" grid, then 3 category tiles
 portraits/travel/misc    Category — grid of shoot covers (under Archive)
 <shoot>.html             Shoot gallery — hero + staggered grid + lightbox (under Archive)

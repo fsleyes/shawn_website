@@ -4,7 +4,7 @@ Static site generator for the Shawn Wang photography portfolio.
 
 Structure:
   index.html            Home — the Projects (zine sequences) and nothing else
-  <zine>.html           One project — title, then the zine's spreads; "Next project"
+  <zine>.html           One project — title, then the zine's spreads
   archive.html          Archive — "Selected Work" grid, then the three category tiles
   <category>.html       Portraits / Travel / Misc — grid of project covers
   <project>.html        Individual project — full-bleed hero + photo grid + lightbox
@@ -285,7 +285,7 @@ def render_home():
     parts.append('\n  <script src="script.js"></script>\n</body>\n</html>\n')
     return "".join(parts)
 
-def render_zine(z, nxt):
+def render_zine(z):
     title = html.escape(z["title"])
     spreads, n = [], 0
     for s, spread in enumerate(z["spreads"]):
@@ -310,11 +310,7 @@ def render_zine(z, nxt):
   <main>
     <h1 class="serif zine-title">{title}</h1>
     <div class="zine">{''.join(spreads)}
-    </div>
-    <a class="next-project" href="{nxt['slug']}.html">
-      <span>Next project</span>
-      <span class="serif next-project__title">{html.escape(nxt['title'])}</span>
-    </a>""",
+    </div>""",
              contact() + "\n  </main>",
              footer(),
              lightbox()]
@@ -423,10 +419,10 @@ def main():
     with open("archive.html", "w") as f:
         f.write(render_archive())
     written.append("archive.html")
-    for i, z in enumerate(ZINES):
+    for z in ZINES:
         fn = f"{z['slug']}.html"
         with open(fn, "w") as f:
-            f.write(render_zine(z, ZINES[(i + 1) % len(ZINES)]))
+            f.write(render_zine(z))
         written.append(fn)
     for c in CATEGORIES:
         fn = f"{c['slug']}.html"
