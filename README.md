@@ -8,7 +8,7 @@ photos run caption-free and stand on their own.
 
 ```
 index.html               Projects (home) — the zine sequences, nothing else
-<project>.html           please-be-seated, scenic-area — title, spreads, "Next project"
+<project>.html           please-be-seated, scenic-area, general-public — title, spreads, "Next project"
 archive.html             Archive — "Selected Work" grid, then 3 category tiles
 portraits/travel/misc    Category — grid of shoot covers (under Archive)
 <shoot>.html             Shoot gallery — hero + staggered grid + lightbox (under Archive)
@@ -29,7 +29,7 @@ web page keeps that placement; on phones the photos stack one per row in the sam
 order. The sequence and spacing are the artist's edit — change them only to match a
 new version of the zine. Positions were read from the PDF (`pdftocairo -svg`).
 Some project photos reuse an archive image (same file), the rest are `seated-NN` /
-`scenic-NN`. Project titles use Baskerville (system font; Libre Baskerville from
+`scenic-NN` / `public-NN`. Project titles use Baskerville (system font; Libre Baskerville from
 Google Fonts where the system has none).
 
 ## Archive
@@ -53,7 +53,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 
 ## The generator
 
-The 25 pages are generated so they stay consistent. Edit the data at the top of
+The 26 pages are generated so they stay consistent. Edit the data at the top of
 `generate.py` (categories, projects, and each project's ordered `images` list),
 then run:
 
