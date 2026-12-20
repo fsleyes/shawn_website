@@ -9,9 +9,9 @@ photos run caption-free and stand on their own.
 ```
 index.html               Projects (home) — the zine sequences, nothing else
 <project>.html           please-be-seated, scenic-area, general-public, be-right-back — title, then the spreads
-archive.html             Archive — "Selected Work" grid, then 3 category tiles
-portraits/travel/misc    Category — grid of shoot covers (under Archive)
-<shoot>.html             Shoot gallery — hero + staggered grid + lightbox (under Archive)
+works.html               Works — the years (click to open), each listing that year's shoots
+<shoot>.html             Shoot gallery — hero + staggered grid + lightbox (under Works)
+archive/portraits/travel/misc.html   old URLs; just redirect to works.html
 styles.css               all styling (Helvetica; project titles in Baskerville)
 script.js                lightbox, scroll reveal, footer year
 generate.py              regenerates every HTML page from the data at its top
@@ -19,7 +19,12 @@ assets/full/             web-optimized images for hero + lightbox
 assets/thumb/            smaller images for the grids
 ```
 
-Navigation: **Projects · Archive · Contact**.
+Navigation: **Projects · Works · Contact**. Two top-level sections: Projects (the zines)
+and Works (everything else: Works → year → shoot). Shoot pages carry a
+`Works / 2024 / Beach` breadcrumb; the year links to `works.html#2024`, which opens it.
+Hovering (or tabbing to) **Works** in the top bar drops down the same years → shoots list
+(`years_menu()` in `generate.py` builds both, so they can't drift apart). Mouse/keyboard only:
+on touch screens the link just goes to the Works page.
 
 ## Projects (zine sequences)
 
@@ -28,20 +33,26 @@ printed zine: `(image id, left, top, width, height)` in percent of a 5:3 spread.
 web page keeps that placement; on phones the photos stack one per row in the same
 order. A photo the book crops is exported already cropped (e.g. `back-07`). The sequence and spacing are the artist's edit — change them only to match a
 new version of the zine. Positions were read from the PDF (`pdftocairo -svg`).
-Some project photos reuse an archive image (same file), the rest are `seated-NN` /
+Some project photos reuse a Works image (same file), the rest are `seated-NN` /
 `scenic-NN` / `public-NN` / `back-NN`. Project titles use Baskerville (system font; Libre Baskerville from
 Google Fonts where the system has none).
 
-## Archive
+## Works
 
-Projects by category (site titles are location/theme only; subject noted here for
-maintenance since one subject recurs across several Portraits shoots):
-- **Portraits** — Beach, Paint*, Studio, Dunes*, Poppies, Palos Verdes*,
-  Orange Tree, Bathroom Lights*, Idaho, Salton Sea*, Blur (`*` = same recurring
-  subject — deliberately interspersed with the others, not grouped, on the
-  Portraits page; Blur is a different, unrelated shoot tacked on at the end)
-- **Travel** — Asia, Iceland, Xinjiang, Boise, Seattle
-- **Misc** — Home, Lighthouse & Bell Works
+Shoots are grouped by the year of their `date` in `PROJECTS` (`YYYY-MM-DD`, the first
+day of the shoot — from the original folder name, else the photos' EXIF). The Works page
+lists years newest first and shoots newest first within a year; each year is a
+`<details>` drop-down. Site titles are location/theme only; subject noted here for
+maintenance since one subject recurs across several shoots (Paint, Dunes, Palos Verdes,
+Bathroom Lights, Salton Sea).
+
+| Year | Shoots |
+|------|--------|
+| 2026 | Blur, Xinjiang |
+| 2025 | Lighthouse & Bell Works |
+| 2024 | Asia, Idaho, Boise, Bathroom Lights, Palos Verdes, Studio, Dunes, Beach |
+| 2023 | Seattle, Paint, Orange Tree, Poppies |
+| 2022 | Home, Iceland, Salton Sea |
 
 ## Run it
 
@@ -53,8 +64,8 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 
 ## The generator
 
-The 27 pages are generated so they stay consistent. Edit the data at the top of
-`generate.py` (categories, projects, and each project's ordered `images` list),
+The 28 pages are generated so they stay consistent. Edit the data at the top of
+`generate.py` (zines, shoots, and each shoot's ordered `images` list),
 then run:
 
 ```bash
@@ -65,12 +76,12 @@ python3 generate.py
 project. The first image **is** the hero: it is shown once, full-bleed at the top of the
 project page, and the grid below shows the rest (so no photo appears twice). Clicking the
 hero opens the viewer at photo 1 so its full frame can be seen. `hero` must equal
-`images[0]` (the generator checks) and `hero_pos` is its crop focal point. `cover` is the
-separate tile shown on the category page and in Selected Work.
+`images[0]` (the generator checks) and `hero_pos` is its crop focal point. `cover` is a
+separate thumbnail choice (the Works page is text-only, so nothing shows it right now).
 
 ## Adding a shoot
 
-1. Drop originals in `photos/<category>/<shoot>/` (originals live outside this repo
+1. Drop originals in `photos/<category>/<date> <shoot>/` (originals live outside this repo
    and are never committed).
 2. Optimize into `assets/full` and `assets/thumb`, naming them `<prefix>-01.jpg`, …
    in capture order. Use Pillow, not `sips` — it compresses ~35% smaller at the
@@ -83,7 +94,7 @@ separate tile shown on the category page and in Selected Work.
        im.save(f"assets/{kind}/{name}.jpg", "JPEG",
                quality=q, optimize=True, progressive=True)
    ```
-3. Add a project dict to `PROJECTS` in `generate.py` (slug, title, category, cover,
+3. Add a project dict to `PROJECTS` in `generate.py` (slug, title, `date`, cover,
    hero, and the curated `images` order), then run `python3 generate.py`.
 
 ## Notes

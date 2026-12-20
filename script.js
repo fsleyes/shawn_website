@@ -25,9 +25,18 @@
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
+  /* ---------- Works: a link to works.html#2024 opens that year ---------- */
+  function openYearFromHash() {
+    var id = decodeURIComponent(window.location.hash.slice(1));
+    var el = id ? document.getElementById(id) : null;
+    if (el && el.tagName === "DETAILS") el.open = true;
+  }
+  openYearFromHash();
+  window.addEventListener("hashchange", openYearFromHash);
+
   /* ---------- lightbox ---------- */
   var heroEl = document.querySelector(".hero[data-full]");
-  // gallery figures on archive pages, zine photos (.plate) on project pages
+  // gallery figures on shoot pages, zine photos (.plate) on project pages
   var shots = Array.prototype.slice.call(document.querySelectorAll(".shot, .plate"));
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
