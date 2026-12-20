@@ -529,9 +529,10 @@ h1, h2 { margin: 0; font-weight: 400; }
   margin: 0 auto;
   padding: clamp(48px, 9vw, 128px) var(--pad);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 4.5vw, 80px);
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 3vw, 56px);
 }
+@media (max-width: 999px) { .covers { grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 5vw, 48px); } }
 .cover { display: block; text-align: center; }
 .cover img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity 0.4s var(--ease); }
 .cover:hover img { opacity: 0.88; }
