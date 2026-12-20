@@ -2,9 +2,10 @@
 """
 Static site generator for the Shawn Wang photography portfolio.
 
-Structure (3 tiers):
-  index.html            Home — "Selected Work" grid of project covers, then the
-                        three category hero sections
+Structure:
+  index.html            Home — the Projects (zine sequences) and nothing else
+  <zine>.html           One project — title, then the zine's spreads; "Next project"
+  archive.html          Archive — "Selected Work" grid, then the three category tiles
   <category>.html       Portraits / Travel / Misc — grid of project covers
   <project>.html        Individual project — full-bleed hero + photo grid + lightbox
 
@@ -114,7 +115,41 @@ PROJECTS = [
                 "lighthouse-07", "lighthouse-10"]},
 ]
 
-# ---- home page "Selected Work" grid (project slugs, in display order) -----
+# ---- projects: the zine sequences ----------------------------------------
+# Each spread is one row of the page, copied from the printed zine: a list of
+# (image id, left, top, width, height), the last four in percent of a 1080 x 648 spread.
+# The order and placement are the artist's edit — don't re-sequence or re-space them.
+ZINES = [
+    {"slug": "please-be-seated", "title": "Please Be Seated",
+     "spreads": [
+         [("seated-01", 64.278, 21.574, 22.0, 55.0)],
+         [("seated-02", 6.482, 11.074, 36.48, 76.0), ("asia-06", 57.036, 11.074, 36.484, 76.0)],
+         [("seated-04", 5.04, 8.074, 39.365, 82.0), ("seated-05", 55.6, 8.074, 39.356, 82.0)],
+         [("seated-06", 6.482, 11.074, 36.48, 76.0), ("idaho-01", 60.078, 11.074, 30.4, 76.0)],
+         [("xinjiang-06", 10.083, 18.574, 29.278, 61.0), ("xinjiang-03", 55.116, 7.074, 40.324, 84.0)],
+         [("xinjiang-05", 58.96, 15.074, 32.636, 68.0)],
+         [("xinjiang-16", 6.002, 10.074, 37.44, 78.0), ("seated-12", 56.558, 10.074, 37.44, 78.0)],
+         [("seated-13", 9.362, 17.074, 30.72, 64.0)],
+         [("boise-06", 2.472, 19.409, 44.5, 59.33), ("boise-05", 59.078, 8.574, 32.4, 81.0)],
+         [("seated-16", 55.118, 7.074, 40.32, 84.0)],
+     ]},
+    {"slug": "scenic-area", "title": "Scenic Area",
+     "spreads": [
+         [("scenic-01", 57.278, 11.574, 36.0, 75.0)],
+         [("scenic-02", 8.522, 8.574, 32.4, 81.0), ("scenic-03", 55.838, 8.574, 38.88, 81.0)],
+         [("scenic-04", 8.164, 14.574, 33.117, 69.0)],
+         [("xinjiang-11", 55.118, 7.074, 40.32, 84.0)],
+         [("xinjiang-12", 8.722, 9.074, 32.0, 80.0), ("scenic-07", 59.278, 9.074, 32.0, 80.0)],
+         [("scenic-08", 6.003, 10.074, 37.438, 78.0), ("scenic-09", 56.558, 10.074, 37.44, 78.0)],
+         [("scenic-10", 5.042, 8.074, 39.36, 82.0), ("scenic-11", 55.599, 8.074, 39.358, 82.0)],
+         [("xinjiang-08", 5.762, 9.574, 37.92, 79.0), ("xinjiang-19", 56.318, 9.574, 37.92, 79.0)],
+         [("scenic-14", 10.082, 18.574, 29.28, 61.0), ("xinjiang-07", 56.317, 9.574, 37.922, 79.0)],
+         [("scenic-16", 6.962, 12.074, 35.52, 74.0), ("xinjiang-15", 57.518, 12.074, 35.52, 74.0)],
+         [("scenic-18", 5.522, 9.074, 38.4, 80.0), ("scenic-19", 56.078, 9.074, 38.4, 80.0)],
+     ]},
+]
+
+# ---- archive page "Selected Work" grid (project slugs, in display order) -----
 SELECTED = ["dunes", "iceland", "beach", "xinjiang", "blur", "home"]
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'"
@@ -130,7 +165,12 @@ def cat_by_slug(slug):
 def projects_in(cat_slug):
     return [p for p in PROJECTS if p["category"] == cat_slug]
 
-def head(title, desc):
+SERIF_FONT = ('\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
+              'family=Libre+Baskerville&display=swap" />')
+
+def head(title, desc, serif=False, body_class=""):
+    font = SERIF_FONT if serif else ""
+    cls = f' class="{body_class}"' if body_class else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -139,18 +179,20 @@ def head(title, desc):
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}" />
   <link rel="icon" href="{FAVICON}" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css" />{font}
 </head>
-<body>"""
+<body{cls}>"""
 
-def header():
+def header(current):
+    here = lambda page: ' aria-current="page"' if page == current else ""
     return f"""
   <header class="site-header" id="top">
     <a class="wordmark" href="index.html" aria-label="{BRAND} — home">
       Shawn<span class="wordmark__thin">Wang</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="index.html">Photography</a>
+      <a href="index.html"{here("projects")}>Projects</a>
+      <a href="archive.html"{here("archive")}>Archive</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>"""
@@ -201,13 +243,78 @@ def project_tile(p):
         </span>
       </a>"""
 
+def plate_img(img, box, sizes, alt, lazy=True):
+    """One zine photo. Width/height carry the true shape; srcset serves a sharp file."""
+    w, h = round(box[2] * 10.8), round(box[3] * 6.48)
+    ar = w / h
+    small, large = (850, 1500) if ar >= 1 else (round(850 * ar), round(1500 * ar))
+    load = ' loading="lazy"' if lazy else ""
+    return (f'<img src="assets/full/{img}.jpg" '
+            f'srcset="assets/thumb/{img}.jpg {small}w, assets/full/{img}.jpg {large}w" '
+            f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{load} />')
+
 def render_home():
+    """Home = the projects, and nothing else."""
+    parts = [head(f"{BRAND} — Projects", f"Photography projects by {BRAND}.", serif=True),
+             f'<h1 class="sr-only">{BRAND} — Projects</h1>',
+             header("projects"),
+             '\n  <main>\n    <div class="covers">']
+    for z in ZINES:
+        img, *box = z["spreads"][0][0]
+        cover = plate_img(img, box, "(max-width: 720px) 90vw, 40vw", "", lazy=False)
+        parts.append(f"""
+      <a class="cover" href="{z['slug']}.html">
+        {cover}
+        <span class="serif cover__title">{html.escape(z['title'])}</span>
+      </a>""")
+    parts.append("\n    </div>\n" + contact() + "\n  </main>")
+    parts.append(footer())
+    parts.append('\n  <script src="script.js"></script>\n</body>\n</html>\n')
+    return "".join(parts)
+
+def render_zine(z, nxt):
+    title = html.escape(z["title"])
+    spreads, n = [], 0
+    for s, spread in enumerate(z["spreads"]):
+        plates = []
+        for img, *box in spread:
+            n += 1
+            x, y, w, h = box
+            picture = plate_img(img, box, f"(max-width: 720px) 90vw, {round(w)}vw",
+                                f"{title} — {n}", lazy=s > 0)
+            plates.append(f"""
+        <a class="plate" href="assets/full/{img}.jpg" data-full="assets/full/{img}.jpg"
+           style="--x:{x}%;--y:{y}%;--w:{w}%;--h:{h}%">
+          {picture}
+        </a>""")
+        spreads.append(f"""
+      <div class="spread">{''.join(plates)}
+      </div>""")
+    parts = [head(f"{z['title']} — {BRAND}", f"{z['title']} — a photography project by {BRAND}.",
+                  serif=True, body_class="proj"),
+             header("projects"),
+             f"""
+  <main>
+    <h1 class="serif zine-title">{title}</h1>
+    <div class="zine">{''.join(spreads)}
+    </div>
+    <a class="next-project" href="{nxt['slug']}.html">
+      <span>Next project</span>
+      <span class="serif next-project__title">{html.escape(nxt['title'])}</span>
+    </a>""",
+             contact() + "\n  </main>",
+             footer(),
+             lightbox()]
+    return "".join(parts)
+
+def render_archive():
+    """Everything that was on the home page before the projects took its place."""
     by_slug = {p["slug"]: p for p in PROJECTS}
     selected = [by_slug[s] for s in SELECTED]
-    parts = [head(f"{BRAND} — Photography",
-                  f"Photography by {BRAND} — portraits, travel, and more."),
-             f'<h1 class="sr-only">{BRAND} — Photography</h1>',
-             header(),
+    parts = [head(f"Archive — {BRAND}",
+                  f"Archive of photography by {BRAND} — portraits, travel, and more."),
+             f'<h1 class="sr-only">{BRAND} — Archive</h1>',
+             header("archive"),
              """
   <main class="overview">
     <div class="page-head reveal">
@@ -231,18 +338,18 @@ def render_home():
     </a>""")
     parts.append("\n    </div>\n" + contact() + "\n  </main>")
     parts.append(footer())
-    # home has no gallery, but keep script for footer year (lightbox markup omitted)
+    # no gallery here, but keep the script for the footer year (lightbox markup omitted)
     parts.append('\n  <script src="script.js"></script>\n</body>\n</html>\n')
     return "".join(parts)
 
 def render_category(c):
     parts = [head(f"{c['name']} — {BRAND}",
                   f"{c['name']} photography by {BRAND}."),
-             header(),
+             header("archive"),
              f"""
   <main>
     <div class="page-head reveal">
-      <p class="eyebrow">Photography</p>
+      <p class="eyebrow">Archive</p>
       <h1 class="page-head__title">{c['name']}</h1>
     </div>
     <div class="projects{' projects--even' if len(projects_in(c['slug'])) % 2 == 0 else ''}">"""]
@@ -269,7 +376,7 @@ def render_project(p):
         </figure>""")
     parts = [head(f"{p['title']} — {BRAND}",
                   f"{p['title']} — photography by {BRAND}."),
-             header(),
+             header("archive"),
              f"""
   <h1 class="sr-only">{html.escape(p['title'])} — {c['name']} — {BRAND}</h1>
   <section class="hero hero--viewable" aria-label="{html.escape(p['title'])}" data-full="assets/full/{p['hero']}.jpg">
@@ -284,7 +391,7 @@ def render_project(p):
 
   <main>
     <p class="breadcrumb">
-      <a href="index.html">Photography</a><span>/</span><a href="{c['slug']}.html">{c['name']}</a><span>/</span>{html.escape(p['title'])}
+      <a href="archive.html">Archive</a><span>/</span><a href="{c['slug']}.html">{c['name']}</a><span>/</span>{html.escape(p['title'])}
     </p>
     <section class="work{' work--even' if len(grid) % 2 == 0 else ''}" id="work">
       <div class="gallery" id="gallery">{''.join(figs)}
@@ -300,6 +407,14 @@ def main():
     with open("index.html", "w") as f:
         f.write(render_home())
     written.append("index.html")
+    with open("archive.html", "w") as f:
+        f.write(render_archive())
+    written.append("archive.html")
+    for i, z in enumerate(ZINES):
+        fn = f"{z['slug']}.html"
+        with open(fn, "w") as f:
+            f.write(render_zine(z, ZINES[(i + 1) % len(ZINES)]))
+        written.append(fn)
     for c in CATEGORIES:
         fn = f"{c['slug']}.html"
         with open(fn, "w") as f:

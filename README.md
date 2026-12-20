@@ -4,26 +4,35 @@ A minimal photography portfolio. Plain static HTML/CSS/JS — no build tooling t
 deploy, no dependencies. Type is Helvetica, headers bold (Off-White style);
 photos run caption-free and stand on their own.
 
-## Structure (3 tiers)
+## Structure
 
 ```
-index.html               Home — "Selected Work" grid of 6 project covers, then 3 category tiles
-portraits.html           Category — grid of project covers
-travel.html              Category
-misc.html                Category
-<project>.html           Individual project — hero + staggered photo grid + lightbox
-styles.css               all styling (warm gallery theme, Helvetica)
+index.html               Projects (home) — the zine sequences, nothing else
+<project>.html           please-be-seated, scenic-area — title, spreads, "Next project"
+archive.html             Archive — "Selected Work" grid, then 3 category tiles
+portraits/travel/misc    Category — grid of shoot covers (under Archive)
+<shoot>.html             Shoot gallery — hero + staggered grid + lightbox (under Archive)
+styles.css               all styling (Helvetica; project titles in Baskerville)
 script.js                lightbox, scroll reveal, footer year
 generate.py              regenerates every HTML page from the data at its top
 assets/full/             web-optimized images for hero + lightbox
 assets/thumb/            smaller images for the grids
-photos/<category>/<shoot>/   your original full-res files (not served)
 ```
 
-Navigation: one **Photography** nav item → the home page. The Selected Work covers
-link straight to projects (set by `SELECTED` in `generate.py`); each "All work" tile is
-a clickable hero shot → its category page → a project → the gallery. Every page
-carries a Contact section and footer; project pages show a breadcrumb.
+Navigation: **Projects · Archive · Contact**.
+
+## Projects (zine sequences)
+
+`ZINES` in `generate.py` holds each project as a list of spreads, copied from the
+printed zine: `(image id, left, top, width, height)` in percent of a 5:3 spread. The
+web page keeps that placement; on phones the photos stack one per row in the same
+order. The sequence and spacing are the artist's edit — change them only to match a
+new version of the zine. Positions were read from the PDF (`pdftocairo -svg`).
+Some project photos reuse an archive image (same file), the rest are `seated-NN` /
+`scenic-NN`. Project titles use Baskerville (system font; Libre Baskerville from
+Google Fonts where the system has none).
+
+## Archive
 
 Projects by category (site titles are location/theme only; subject noted here for
 maintenance since one subject recurs across several Portraits shoots):
@@ -44,7 +53,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 
 ## The generator
 
-The 22 pages are generated so they stay consistent. Edit the data at the top of
+The 25 pages are generated so they stay consistent. Edit the data at the top of
 `generate.py` (categories, projects, and each project's ordered `images` list),
 then run:
 

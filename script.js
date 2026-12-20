@@ -27,7 +27,8 @@
 
   /* ---------- lightbox ---------- */
   var heroEl = document.querySelector(".hero[data-full]");
-  var shots = Array.prototype.slice.call(document.querySelectorAll(".shot"));
+  // gallery figures on archive pages, zine photos (.plate) on project pages
+  var shots = Array.prototype.slice.call(document.querySelectorAll(".shot, .plate"));
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
   var lbCount = document.getElementById("lb-count");
@@ -106,7 +107,10 @@
   function prev() { current = (current - 1 + slides.length) % slides.length; render(); }
 
   shots.forEach(function (fig, i) {
-    fig.addEventListener("click", function () { open(i + offset); });
+    fig.addEventListener("click", function (e) {
+      e.preventDefault();   // .plate is a real link to the image, for no-JS visitors
+      open(i + offset);
+    });
   });
 
   // Clicking the hero opens photo 1; the "Scroll" arrow keeps its own job.
