@@ -10,12 +10,12 @@ photos run caption-free and stand on their own.
 index.html               Projects (home) — the zine sequences, nothing else
 <project>.html           please-be-seated, scenic-area, general-public, be-right-back — title, then the spreads
 works.html               Works — the years (click to open), each listing that year's shoots
-<shoot>.html             Shoot gallery — hero + staggered grid + lightbox (under Works)
+<shoot>.html             Shoot gallery — breadcrumb + staggered grid + lightbox (under Works)
 archive/portraits/travel/misc.html   old URLs; just redirect to works.html
 styles.css               all styling (Helvetica; project titles in Baskerville)
 script.js                lightbox, scroll reveal, footer year
 generate.py              regenerates every HTML page from the data at its top
-assets/full/             web-optimized images for hero + lightbox
+assets/full/             web-optimized images for the lightbox + each shoot's first photo
 assets/thumb/            smaller images for the grids
 ```
 
@@ -72,12 +72,11 @@ then run:
 python3 generate.py
 ```
 
-`images` order == display order in the viewer — reorder that list to re-sequence a
-project. The first image **is** the hero: it is shown once, full-bleed at the top of the
-project page, and the grid below shows the rest (so no photo appears twice). Clicking the
-hero opens the viewer at photo 1 so its full frame can be seen. `hero` must equal
-`images[0]` (the generator checks) and `hero_pos` is its crop focal point. `cover` is a
-separate thumbnail choice (the Works page is text-only, so nothing shows it right now).
+`images` order == display order, in the grid and in the viewer — reorder that list to
+re-sequence a shoot. Every photo is in the grid; there is no separate banner image. The
+first one is loaded from `assets/full` (it is on screen at once), the rest from
+`assets/thumb`. `cover` is a separate thumbnail choice (the Works page is text-only, so
+nothing shows it right now).
 
 ## Adding a shoot
 
@@ -95,7 +94,7 @@ separate thumbnail choice (the Works page is text-only, so nothing shows it righ
                quality=q, optimize=True, progressive=True)
    ```
 3. Add a project dict to `PROJECTS` in `generate.py` (slug, title, `date`, cover,
-   hero, and the curated `images` order), then run `python3 generate.py`.
+   and the curated `images` order), then run `python3 generate.py`.
 
 ## Notes
 

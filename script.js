@@ -35,7 +35,6 @@
   window.addEventListener("hashchange", openYearFromHash);
 
   /* ---------- lightbox ---------- */
-  var heroEl = document.querySelector(".hero[data-full]");
   // gallery figures on shoot pages, zine photos (.plate) on project pages
   var shots = Array.prototype.slice.call(document.querySelectorAll(".shot, .plate"));
   var lightbox = document.getElementById("lightbox");
@@ -45,25 +44,16 @@
   var btnPrev = document.getElementById("lb-prev");
   var btnNext = document.getElementById("lb-next");
 
-  if (!lightbox || (!heroEl && shots.length === 0)) return;
+  if (!lightbox || shots.length === 0) return;
 
-  // Build a list of {src, alt}: the hero is photo 1, then the gallery figures in order.
-  var slides = [];
-  if (heroEl) {
-    var heroImg = heroEl.querySelector(".hero__img");
-    slides.push({
-      src: heroEl.getAttribute("data-full"),
-      alt: heroImg ? heroImg.getAttribute("alt") : ""
-    });
-  }
-  shots.forEach(function (fig) {
+  // Build a list of {src, alt}, one per photo, in page order.
+  var slides = shots.map(function (fig) {
     var img = fig.querySelector("img");
-    slides.push({
+    return {
       src: fig.getAttribute("data-full"),
       alt: img ? img.getAttribute("alt") : ""
-    });
+    };
   });
-  var offset = heroEl ? 1 : 0;   // gallery figure i is slide i + offset
 
   var current = 0;
   var lastFocused = null;
@@ -118,17 +108,9 @@
   shots.forEach(function (fig, i) {
     fig.addEventListener("click", function (e) {
       e.preventDefault();   // .plate is a real link to the image, for no-JS visitors
-      open(i + offset);
+      open(i);
     });
   });
-
-  // Clicking the hero opens photo 1; the "Scroll" arrow keeps its own job.
-  if (heroEl) {
-    heroEl.addEventListener("click", function (e) {
-      if (e.target.closest && e.target.closest(".hero__scroll")) return;
-      open(0);
-    });
-  }
 
   btnClose.addEventListener("click", close);
   btnNext.addEventListener("click", next);
