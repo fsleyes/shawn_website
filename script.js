@@ -9,33 +9,85 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- scroll reveal ---------- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
+  /* ---------- sidebar ---------- */
+  var side = document.querySelector(".side");
+  var projects = document.getElementById("side-projects");
+  var works = document.getElementById("side-works");
+  var landing = document.getElementById("landing");   // only on the home page
+  var phone = window.matchMedia("(max-width: 720px)");
+
+  if (side) {
+    var years = Array.prototype.slice.call(side.querySelectorAll(".year"));
+
+    // one year open at a time (for browsers that don't yet honour <details name>)
+    years.forEach(function (year) {
+      year.addEventListener("toggle", function () {
+        if (year.open) years.forEach(function (o) { if (o !== year) o.open = false; });
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    });
+
+    if (!landing) {
+      // away from home, "Projects" takes you to the covers, with the names open
+      projects.querySelector("summary").addEventListener("click", function (e) {
+        e.preventDefault();
+        window.location.href = "index.html#projects";
+      });
+      // on a phone, start folded so the photos come first
+      if (phone.matches) { projects.open = false; works.open = false; }
+    }
+
+    // index.html#projects, #works or #2024 arrives with that branch open
+    var openFromHash = function () {
+      var hash = window.location.hash.slice(1);
+      if (hash === "projects") projects.open = true;
+      var year = /^\d{4}$/.test(hash) ? document.getElementById("year-" + hash) : null;
+      if (year) year.open = true;
+      if (hash === "works" || year) {
+        works.open = true;
+        if (phone.matches) works.scrollIntoView();
+      }
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
   }
 
-  /* ---------- Works: a link to works.html#2024 opens that year ---------- */
-  function openYearFromHash() {
-    var id = decodeURIComponent(window.location.hash.slice(1));
-    var el = id ? document.getElementById(id) : null;
-    if (el && el.tagName === "DETAILS") el.open = true;
+  /* ---------- home: hovering a shoot name shows its opening photo ---------- */
+  var peek = document.getElementById("peek");
+  if (side && landing && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var wanted = null;
+    var show = function (link) {
+      var src = link.getAttribute("data-peek");
+      wanted = src;
+      var img = new Image();
+      img.onload = function () {           // swap only once it has arrived: no blank flash
+        if (wanted !== src) return;
+        peek.src = src;
+        landing.classList.add("is-peeking");
+      };
+      img.src = src;
+    };
+    var hide = function () {
+      wanted = null;
+      landing.classList.remove("is-peeking");
+    };
+    Array.prototype.forEach.call(side.querySelectorAll("[data-peek]"), function (link) {
+      link.addEventListener("mouseenter", function () { show(link); });
+      link.addEventListener("focus", function () {
+        if (link.matches(":focus-visible")) show(link);
+      });
+    });
+    works.addEventListener("mouseleave", hide);
+    works.addEventListener("focusout", function (e) {
+      if (!works.contains(e.relatedTarget)) hide();
+    });
+    Array.prototype.forEach.call(works.querySelectorAll("summary"), function (summary) {
+      summary.addEventListener("click", hide);
+    });
+    window.addEventListener("pageshow", hide);   // coming back with the Back button
   }
-  openYearFromHash();
-  window.addEventListener("hashchange", openYearFromHash);
 
   /* ---------- lightbox ---------- */
-  // gallery figures on shoot pages, zine photos (.plate) on project pages
+  // photos on shoot pages (.shot), zine photos (.plate) on project pages
   var shots = Array.prototype.slice.call(document.querySelectorAll(".shot, .plate"));
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
@@ -107,7 +159,8 @@
 
   shots.forEach(function (fig, i) {
     fig.addEventListener("click", function (e) {
-      e.preventDefault();   // .plate is a real link to the image, for no-JS visitors
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let "open in new tab" work
+      e.preventDefault();   // each photo is a real link to the image, for no-JS visitors
       open(i);
     });
   });

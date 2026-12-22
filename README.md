@@ -4,27 +4,30 @@ A minimal photography portfolio. Plain static HTML/CSS/JS — no build tooling t
 deploy, no dependencies. Type is Helvetica, headers bold (Off-White style);
 photos run caption-free and stand on their own.
 
+**Changing anything? Read [STYLE.md](STYLE.md) first** — the design rules that keep the
+site consistent.
+
 ## Structure
 
 ```
-index.html               Projects (home) — the zine sequences, nothing else
+index.html               Home — the four project covers, all 4:5
 <project>.html           please-be-seated, scenic-area, general-public, be-right-back — title, then the spreads
-works.html               Works — the years (click to open), each listing that year's shoots
-<shoot>.html             Shoot gallery — breadcrumb + staggered grid + lightbox (under Works)
-archive/portraits/travel/misc.html   old URLs; just redirect to works.html
-styles.css               all styling (Helvetica; project titles in Baskerville)
-script.js                lightbox, scroll reveal, footer year
+<shoot>.html             One shoot — every photo whole, in a single column
+works/archive/portraits/travel/misc.html   old URLs; redirect to index.html#works
+styles.css               all styling (Helvetica; names and titles in Baskerville)
+script.js                sidebar, hover preview, full-screen viewer, footer year
 generate.py              regenerates every HTML page from the data at its top
-assets/full/             web-optimized images for the lightbox + each shoot's first photo
-assets/thumb/            smaller images for the grids
+assets/full/             web-optimized images for the pages and the viewer
+assets/thumb/            smaller images, offered to small screens
 ```
 
-Navigation: **Projects · Works · Contact**. Two top-level sections: Projects (the zines)
-and Works (everything else: Works → year → shoot). Shoot pages carry a
-`Works / 2024 / Beach` breadcrumb; the year links to `works.html#2024`, which opens it.
-Hovering (or tabbing to) **Works** in the top bar drops down the same years → shoots list
-(`years_menu()` in `generate.py` builds both, so they can't drift apart). Mouse/keyboard only:
-on touch screens the link just goes to the Works page.
+Navigation: top bar **Photography · Contact**; on every page a sidebar with two words,
+**Projects** and **Works**. Projects unfolds the four project names; Works unfolds the years,
+and each year its shoots. It is built from `<details>`, so it works without JavaScript.
+`index.html#projects`, `#works` and `#2024` arrive with that branch open.
+
+The design before this one (grids, a Works page, a hover menu) is kept at the git tag
+`before-redesign-2026-12-22`.
 
 ## Projects (zine sequences)
 
@@ -40,9 +43,8 @@ Google Fonts where the system has none).
 ## Works
 
 Shoots are grouped by the year of their `date` in `PROJECTS` (`YYYY-MM-DD`, the first
-day of the shoot — from the original folder name, else the photos' EXIF). The Works page
-lists years newest first and shoots newest first within a year; each year is a
-`<details>` drop-down. Site titles are location/theme only; subject noted here for
+day of the shoot — from the original folder name, else the photos' EXIF). Works
+lists years newest first and shoots newest first within a year. Site titles are location/theme only; subject noted here for
 maintenance since one subject recurs across several shoots (Paint, Dunes, Palos Verdes,
 Bathroom Lights, Salton Sea).
 
@@ -72,11 +74,9 @@ then run:
 python3 generate.py
 ```
 
-`images` order == display order, in the grid and in the viewer — reorder that list to
-re-sequence a shoot. Every photo is in the grid; there is no separate banner image. The
-first one is loaded from `assets/full` (it is on screen at once), the rest from
-`assets/thumb`. `cover` is a separate thumbnail choice (the Works page is text-only, so
-nothing shows it right now).
+`images` order == display order, on the page and in the viewer — reorder that list to
+re-sequence a shoot. The first photo is also the hover preview on the home page. `cover`
+is kept in the data but nothing shows it right now.
 
 ## Adding a shoot
 
@@ -86,9 +86,9 @@ nothing shows it right now).
    in capture order. Use Pillow, not `sips` — it compresses ~35% smaller at the
    same visual quality and strips EXIF:
    ```python
-   from PIL import Image
+   from PIL import Image, ImageOps
    for kind, px, q in (("full", 1500, 70), ("thumb", 850, 68)):
-       im = Image.open(src).convert("RGB")      # convert() drops EXIF/ICC
+       im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")   # rotate, then drop EXIF/ICC
        im.thumbnail((px, px), Image.LANCZOS)
        im.save(f"assets/{kind}/{name}.jpg", "JPEG",
                quality=q, optimize=True, progressive=True)
@@ -104,9 +104,8 @@ nothing shows it right now).
 - **Image weight:** keep `assets/` lean, it is the only heavy thing in the repo
   (~31 MB for 167 photos). Re-run the optimizer above rather than committing
   anything straight out of Lightroom.
-- **Grid crop:** grid thumbnails are a uniform 4:5 crop for a consistent wall;
-  the lightbox always shows the full frame. Landscape shots (a few in Iceland /
-  Dunes) are center-cropped in the grid only.
+- **Cropping:** only the home covers are cropped (4:5, centred). Shoot and project pages
+  show every photo whole.
 - **Unused images:** a project's `images` list is what ships on the site. Seven Dunes
   frames (06, 08, 11, 12, 15, 17, 04) were cut as near-duplicates but their files are
   still in `assets/` — add an id back to the list to restore it.

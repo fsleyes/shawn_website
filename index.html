@@ -3,101 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shawn Wang — Projects</title>
-  <meta name="description" content="Photography projects by Shawn Wang." />
+  <title>Shawn Wang — Photography</title>
+  <meta name="description" content="Photography by Shawn Wang." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1a17'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f6f3ee' stroke-width='1.5'/%3E%3Cline x1='16' y1='8' x2='16' y2='24' stroke='%23f6f3ee' stroke-width='1.5'/%3E%3Cline x1='8' y1='16' x2='24' y2='16' stroke='%23f6f3ee' stroke-width='1.5' transform='rotate(45 16 16)'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" />
 </head>
-<body><h1 class="sr-only">Shawn Wang — Projects</h1>
+<body class="home">
   <header class="site-header" id="top">
-    <a class="wordmark" href="index.html" aria-label="Shawn Wang — home">
-      Shawn<span class="wordmark__thin">Wang</span>
-    </a>
+    <a class="wordmark" href="index.html" aria-label="Shawn Wang — home">Shawn Wang</a>
     <nav class="nav" aria-label="Primary">
-      <a class="nav__link" href="index.html" aria-current="page">Projects</a>
-      <div class="nav__item">
-        <a class="nav__link" href="works.html">Works</a>
-        <div class="nav__panel" aria-label="Works by year">
-      <details class="year">
-        <summary>2026</summary>
-        <ul>
-          <li><a href="blur.html">Blur</a></li>
-          <li><a href="xinjiang.html">Xinjiang</a></li>
-        </ul>
-      </details>
-      <details class="year">
-        <summary>2025</summary>
-        <ul>
-          <li><a href="lighthouse-bell-works.html">Lighthouse &amp; Bell Works</a></li>
-        </ul>
-      </details>
-      <details class="year">
-        <summary>2024</summary>
-        <ul>
-          <li><a href="asia.html">Asia</a></li>
-          <li><a href="idaho.html">Idaho</a></li>
-          <li><a href="boise.html">Boise</a></li>
-          <li><a href="bathroom-lights.html">Bathroom Lights</a></li>
-          <li><a href="palos-verdes.html">Palos Verdes</a></li>
-          <li><a href="studio.html">Studio</a></li>
-          <li><a href="dunes.html">Dunes</a></li>
-          <li><a href="beach.html">Beach</a></li>
-        </ul>
-      </details>
-      <details class="year">
-        <summary>2023</summary>
-        <ul>
-          <li><a href="seattle.html">Seattle</a></li>
-          <li><a href="paint.html">Paint</a></li>
-          <li><a href="orange-tree.html">Orange Tree</a></li>
-          <li><a href="poppies.html">Poppies</a></li>
-        </ul>
-      </details>
-      <details class="year">
-        <summary>2022</summary>
-        <ul>
-          <li><a href="home.html">Home</a></li>
-          <li><a href="iceland.html">Iceland</a></li>
-          <li><a href="salton-sea.html">Salton Sea</a></li>
-        </ul>
-      </details>
-        </div>
-      </div>
+      <a class="nav__link" href="index.html" aria-current="true">Photography</a>
       <a class="nav__link" href="#contact">Contact</a>
     </nav>
   </header>
-  <main>
-    <div class="covers">
-      <a class="cover" href="please-be-seated.html">
-        <img src="assets/full/seated-01.jpg" srcset="assets/thumb/seated-01.jpg 568w, assets/full/seated-01.jpg 1003w" sizes="(max-width: 720px) 90vw, 40vw" width="238" height="356" alt="" />
-        <span class="serif cover__title">Please Be Seated</span>
-      </a>
-      <a class="cover" href="scenic-area.html">
-        <img src="assets/full/scenic-01.jpg" srcset="assets/thumb/scenic-01.jpg 680w, assets/full/scenic-01.jpg 1201w" sizes="(max-width: 720px) 90vw, 40vw" width="389" height="486" alt="" />
-        <span class="serif cover__title">Scenic Area</span>
-      </a>
-      <a class="cover" href="general-public.html">
-        <img src="assets/full/asia-02.jpg" srcset="assets/thumb/asia-02.jpg 681w, assets/full/asia-02.jpg 1201w" sizes="(max-width: 720px) 90vw, 40vw" width="358" height="447" alt="" />
-        <span class="serif cover__title">General Public</span>
-      </a>
-      <a class="cover" href="be-right-back.html">
-        <img src="assets/full/home-11.jpg" srcset="assets/thumb/home-11.jpg 567w, assets/full/home-11.jpg 1000w" sizes="(max-width: 720px) 90vw, 40vw" width="340" height="510" alt="" />
-        <span class="serif cover__title">Be Right Back</span>
-      </a>
-    </div>
-
-    <section class="contact" id="contact">
-      <div class="contact__inner reveal">
-        <p class="eyebrow">Contact</p>
-        <a class="contact__email" href="mailto:shawn.wang.1667@gmail.com">shawn.wang.1667@gmail.com</a>
+  <div class="shell">
+    <nav class="side" aria-label="Photography">
+      <details class="side__group side__group--projects" id="side-projects">
+        <summary class="side__label">Projects</summary>
+        <ul>
+            <li><a class="side__name serif" href="please-be-seated.html">Please Be Seated</a></li>
+            <li><a class="side__name serif" href="scenic-area.html">Scenic Area</a></li>
+            <li><a class="side__name serif" href="general-public.html">General Public</a></li>
+            <li><a class="side__name serif" href="be-right-back.html">Be Right Back</a></li>
+        </ul>
+      </details>
+      <details class="side__group side__group--works" id="side-works">
+        <summary class="side__label">Works</summary>
+        <div class="side__years">
+            <details class="year" id="year-2026" name="year">
+              <summary>2026</summary>
+              <ul>
+                <li><a class="side__name serif" href="blur.html" data-peek="assets/full/blur-01.jpg">Blur</a></li>
+                <li><a class="side__name serif" href="xinjiang.html" data-peek="assets/full/xinjiang-01.jpg">Xinjiang</a></li>
+              </ul>
+            </details>
+            <details class="year" id="year-2025" name="year">
+              <summary>2025</summary>
+              <ul>
+                <li><a class="side__name serif" href="lighthouse-bell-works.html" data-peek="assets/full/lighthouse-09.jpg">Lighthouse &amp; Bell Works</a></li>
+              </ul>
+            </details>
+            <details class="year" id="year-2024" name="year">
+              <summary>2024</summary>
+              <ul>
+                <li><a class="side__name serif" href="asia.html" data-peek="assets/full/asia-02.jpg">Asia</a></li>
+                <li><a class="side__name serif" href="idaho.html" data-peek="assets/full/idaho-01.jpg">Idaho</a></li>
+                <li><a class="side__name serif" href="boise.html" data-peek="assets/full/boise-01.jpg">Boise</a></li>
+                <li><a class="side__name serif" href="bathroom-lights.html" data-peek="assets/full/bathroom-04.jpg">Bathroom Lights</a></li>
+                <li><a class="side__name serif" href="palos-verdes.html" data-peek="assets/full/palos-05.jpg">Palos Verdes</a></li>
+                <li><a class="side__name serif" href="studio.html" data-peek="assets/full/studio-01.jpg">Studio</a></li>
+                <li><a class="side__name serif" href="dunes.html" data-peek="assets/full/dunes-05.jpg">Dunes</a></li>
+                <li><a class="side__name serif" href="beach.html" data-peek="assets/full/claire-02.jpg">Beach</a></li>
+              </ul>
+            </details>
+            <details class="year" id="year-2023" name="year">
+              <summary>2023</summary>
+              <ul>
+                <li><a class="side__name serif" href="seattle.html" data-peek="assets/full/seattle-04.jpg">Seattle</a></li>
+                <li><a class="side__name serif" href="paint.html" data-peek="assets/full/paint-02.jpg">Paint</a></li>
+                <li><a class="side__name serif" href="orange-tree.html" data-peek="assets/full/orangetree-01.jpg">Orange Tree</a></li>
+                <li><a class="side__name serif" href="poppies.html" data-peek="assets/full/poppies-01.jpg">Poppies</a></li>
+              </ul>
+            </details>
+            <details class="year" id="year-2022" name="year">
+              <summary>2022</summary>
+              <ul>
+                <li><a class="side__name serif" href="home.html" data-peek="assets/full/home-09.jpg">Home</a></li>
+                <li><a class="side__name serif" href="iceland.html" data-peek="assets/full/iceland-11.jpg">Iceland</a></li>
+                <li><a class="side__name serif" href="salton-sea.html" data-peek="assets/full/salton-07.jpg">Salton Sea</a></li>
+              </ul>
+            </details>
+        </div>
+      </details>
+    </nav>
+    <main class="content">
+      <h1 class="sr-only">Shawn Wang — Photography</h1>
+      <div class="landing" id="landing">
+        <div class="covers">
+          <a class="cover" href="please-be-seated.html">
+            <img src="assets/full/seated-01.jpg" srcset="assets/thumb/seated-01.jpg 568w, assets/full/seated-01.jpg 1003w" sizes="(max-width: 720px) 45vw, (max-width: 1099px) 30vw, 18vw" width="238" height="356" alt="" />
+            <span class="serif cover__title">Please Be Seated</span>
+          </a>
+          <a class="cover" href="scenic-area.html">
+            <img src="assets/full/scenic-01.jpg" srcset="assets/thumb/scenic-01.jpg 680w, assets/full/scenic-01.jpg 1201w" sizes="(max-width: 720px) 45vw, (max-width: 1099px) 30vw, 18vw" width="389" height="486" alt="" />
+            <span class="serif cover__title">Scenic Area</span>
+          </a>
+          <a class="cover" href="general-public.html">
+            <img src="assets/full/asia-02.jpg" srcset="assets/thumb/asia-02.jpg 681w, assets/full/asia-02.jpg 1201w" sizes="(max-width: 720px) 45vw, (max-width: 1099px) 30vw, 18vw" width="358" height="447" alt="" />
+            <span class="serif cover__title">General Public</span>
+          </a>
+          <a class="cover" href="be-right-back.html">
+            <img src="assets/full/home-11.jpg" srcset="assets/thumb/home-11.jpg 567w, assets/full/home-11.jpg 1000w" sizes="(max-width: 720px) 45vw, (max-width: 1099px) 30vw, 18vw" width="340" height="510" alt="" />
+            <span class="serif cover__title">Be Right Back</span>
+          </a>
+        </div>
+        <img class="landing__peek" id="peek" alt="" />
       </div>
-    </section>
-  </main>
+    </main>
+  </div>
+  <section class="contact" id="contact">
+    <p class="eyebrow">Contact</p>
+    <a class="contact__email" href="mailto:shawn.wang.1667@gmail.com">shawn.wang.1667@gmail.com</a>
+  </section>
   <footer class="site-footer">
     <span>&copy; <span id="year"></span> Shawn Wang</span>
     <a href="#top">Back to top &uarr;</a>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>

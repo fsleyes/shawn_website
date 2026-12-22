@@ -3,16 +3,18 @@
 Static site generator for the Shawn Wang photography portfolio.
 
 Structure:
-  index.html            Projects — the zine sequences and nothing else
+  index.html            The four projects side by side (4:5 covers)
   <zine>.html           One project — title, then the zine's spreads
-  works.html            Works — years (click to open), each listing that year's shoots
-  <shoot>.html          One shoot — breadcrumb + photo grid + lightbox
-  archive/portraits/travel/misc.html   Old URLs, now just redirects to works.html
+  <shoot>.html          One shoot — every photo whole, in one column
+  works/archive/portraits/travel/misc.html   Old URLs, now redirects to index.html#works
+
+Every page carries the same sidebar: Projects and Works, folded; Works opens into years
+and each year into its shoots.
 
 Everything is plain static HTML/CSS/JS; this script just keeps the pages
 consistent. Edit the data below and re-run:  python3 generate.py
 
-Image order in each shoot's `images` list == display order, in the grid and the viewer.
+Image order in each shoot's `images` list == display order, on the page and in the viewer.
 Reorder to re-sequence a shoot.
 """
 import html
@@ -21,7 +23,7 @@ BRAND = "Shawn Wang"
 
 # ---- works: one entry per shoot (curated sequence lives in `images`) -------
 # `date` is the first day of the shoot (from the original folder name, else the photos'
-# EXIF); the Works page groups by its year, newest first.
+# EXIF); Works groups by its year, newest first.
 PROJECTS = [
     {"slug": "beach", "title": "Beach",
      "date": "2024-01-18", "cover": "claire-05",
@@ -177,11 +179,28 @@ def shoots_by_year():
         years.setdefault(p["date"][:4], []).append(p)
     return years
 
+def jpeg_size(path):
+    """(width, height) from a JPEG's header, so every <img> can reserve its space."""
+    with open(path, "rb") as f:
+        data = f.read()
+    i = 2
+    while i < len(data) - 9:
+        marker = data[i + 1]
+        if data[i] != 0xFF or marker == 0xFF:
+            i += 1
+        elif marker in (0xC0, 0xC1, 0xC2):
+            return (int.from_bytes(data[i + 7:i + 9], "big"),
+                    int.from_bytes(data[i + 5:i + 7], "big"))
+        elif marker == 0x01 or 0xD0 <= marker <= 0xD9:
+            i += 2
+        else:
+            i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise ValueError(f"no size found in {path}")
+
 SERIF_FONT = ('\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
               'family=Libre+Baskerville&display=swap" />')
 
-def head(title, desc, serif=False, body_class=""):
-    font = SERIF_FONT if serif else ""
+def head(title, desc, body_class=""):
     cls = f' class="{body_class}"' if body_class else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -191,52 +210,64 @@ def head(title, desc, serif=False, body_class=""):
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}" />
   <link rel="icon" href="{FAVICON}" />
-  <link rel="stylesheet" href="styles.css" />{font}
+  <link rel="stylesheet" href="styles.css" />{SERIF_FONT}
 </head>
 <body{cls}>"""
 
-def years_menu(ids=False):
-    """The years -> shoots list. On the Works page (ids=True) each year is a link target
-    (works.html#2024); in the header drop-down it carries no ids, so they stay unique."""
-    out = []
-    for year, shoots in shoots_by_year().items():
-        items = "".join(f"""
-          <li><a href="{p['slug']}.html">{html.escape(p['title'])}</a></li>""" for p in shoots)
-        ident = f' id="{year}"' if ids else ""
-        out.append(f"""
-      <details class="year"{ident}>
-        <summary>{year}</summary>
-        <ul>{items}
-        </ul>
-      </details>""")
-    return "".join(out)
-
-def header(current):
-    here = lambda page: ' aria-current="page"' if page == current else ""
+def header():
     return f"""
   <header class="site-header" id="top">
-    <a class="wordmark" href="index.html" aria-label="{BRAND} — home">
-      Shawn<span class="wordmark__thin">Wang</span>
-    </a>
+    <a class="wordmark" href="index.html" aria-label="{BRAND} — home">{BRAND}</a>
     <nav class="nav" aria-label="Primary">
-      <a class="nav__link" href="index.html"{here("projects")}>Projects</a>
-      <div class="nav__item">
-        <a class="nav__link" href="works.html"{here("works")}>Works</a>
-        <div class="nav__panel" aria-label="Works by year">{years_menu()}
-        </div>
-      </div>
+      <a class="nav__link" href="index.html" aria-current="true">Photography</a>
       <a class="nav__link" href="#contact">Contact</a>
     </nav>
   </header>"""
 
+def sidebar(current=None):
+    """The navigation on every page: two words, and everything folds out of them.
+    `current` is the slug of the project or shoot on screen; its branch starts open."""
+    def opened(on):
+        return " open" if on else ""
+
+    def link(slug, title, peek=None):
+        here = ' aria-current="page"' if slug == current else ""
+        data = f' data-peek="assets/full/{peek}.jpg"' if peek else ""
+        return (f'<li><a class="side__name serif" href="{slug}.html"{data}{here}>'
+                f'{html.escape(title)}</a></li>')
+
+    projects = "".join(f"\n            {link(z['slug'], z['title'])}" for z in ZINES)
+    years = []
+    for year, shoots in shoots_by_year().items():
+        items = "".join(f"\n                {link(p['slug'], p['title'], p['images'][0])}"
+                        for p in shoots)
+        # ids are prefixed so that index.html#2024 opens the year without scrolling to it
+        years.append(f"""
+            <details class="year" id="year-{year}" name="year"{opened(any(p['slug'] == current for p in shoots))}>
+              <summary>{year}</summary>
+              <ul>{items}
+              </ul>
+            </details>""")
+    return f"""
+    <nav class="side" aria-label="Photography">
+      <details class="side__group side__group--projects" id="side-projects"{opened(any(z['slug'] == current for z in ZINES))}>
+        <summary class="side__label">Projects</summary>
+        <ul>{projects}
+        </ul>
+      </details>
+      <details class="side__group side__group--works" id="side-works"{opened(any(p['slug'] == current for p in PROJECTS))}>
+        <summary class="side__label">Works</summary>
+        <div class="side__years">{''.join(years)}
+        </div>
+      </details>
+    </nav>"""
+
 def contact():
     return """
-    <section class="contact" id="contact">
-      <div class="contact__inner reveal">
-        <p class="eyebrow">Contact</p>
-        <a class="contact__email" href="mailto:shawn.wang.1667@gmail.com">shawn.wang.1667@gmail.com</a>
-      </div>
-    </section>"""
+  <section class="contact" id="contact">
+    <p class="eyebrow">Contact</p>
+    <a class="contact__email" href="mailto:shawn.wang.1667@gmail.com">shawn.wang.1667@gmail.com</a>
+  </section>"""
 
 def footer():
     return f"""
@@ -255,12 +286,16 @@ def lightbox():
       <figcaption class="lightbox__caption"><span id="lb-count"></span></figcaption>
     </figure>
     <button class="lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Next image">&#8250;</button>
-  </div>
+  </div>"""
 
-  <script src="script.js"></script>
-</body>
-</html>
-"""
+def page(title, desc, main, current=None, body_class="", viewer=False):
+    """Header, the sidebar beside the page's content, then contact and footer."""
+    return "".join([
+        head(title, desc, body_class), header(),
+        '\n  <div class="shell">', sidebar(current),
+        f'\n    <main class="content">{main}\n    </main>\n  </div>',
+        contact(), footer(), lightbox() if viewer else "",
+        '\n\n  <script src="script.js"></script>\n</body>\n</html>\n'])
 
 # ------------------------------------------------------------------ pages
 def plate_img(img, box, sizes, alt, lazy=True):
@@ -274,23 +309,25 @@ def plate_img(img, box, sizes, alt, lazy=True):
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}"{load} />')
 
 def render_home():
-    """Home = the projects, and nothing else."""
-    parts = [head(f"{BRAND} — Projects", f"Photography projects by {BRAND}.", serif=True),
-             f'<h1 class="sr-only">{BRAND} — Projects</h1>',
-             header("projects"),
-             '\n  <main>\n    <div class="covers">']
+    """Home = the projects side by side, every cover cropped to the same 4:5."""
+    covers = []
     for z in ZINES:
         img, *box = z["spreads"][0][0]
-        cover = plate_img(img, box, "(max-width: 720px) 90vw, 40vw", "", lazy=False)
-        parts.append(f"""
-      <a class="cover" href="{z['slug']}.html">
-        {cover}
-        <span class="serif cover__title">{html.escape(z['title'])}</span>
-      </a>""")
-    parts.append("\n    </div>\n" + contact() + "\n  </main>")
-    parts.append(footer())
-    parts.append('\n  <script src="script.js"></script>\n</body>\n</html>\n')
-    return "".join(parts)
+        picture = plate_img(img, box, "(max-width: 720px) 45vw, (max-width: 1099px) 30vw, 18vw",
+                            "", lazy=False)
+        covers.append(f"""
+          <a class="cover" href="{z['slug']}.html">
+            {picture}
+            <span class="serif cover__title">{html.escape(z['title'])}</span>
+          </a>""")
+    main = f"""
+      <h1 class="sr-only">{BRAND} — Photography</h1>
+      <div class="landing" id="landing">
+        <div class="covers">{''.join(covers)}
+        </div>
+        <img class="landing__peek" id="peek" alt="" />
+      </div>"""
+    return page(f"{BRAND} — Photography", f"Photography by {BRAND}.", main, body_class="home")
 
 def render_zine(z):
     title = html.escape(z["title"])
@@ -300,117 +337,76 @@ def render_zine(z):
         for img, *box in spread:
             n += 1
             x, y, w, h = box
-            picture = plate_img(img, box, f"(max-width: 720px) 90vw, {round(w)}vw",
+            picture = plate_img(img, box, f"(max-width: 720px) 90vw, {round(w * 0.8)}vw",
                                 f"{title} — {n}", lazy=s > 0)
             plates.append(f"""
-        <a class="plate" href="assets/full/{img}.jpg" data-full="assets/full/{img}.jpg"
-           style="--x:{x}%;--y:{y}%;--w:{w}%;--h:{h}%">
-          {picture}
-        </a>""")
+          <a class="plate" href="assets/full/{img}.jpg" data-full="assets/full/{img}.jpg"
+             style="--x:{x}%;--y:{y}%;--w:{w}%;--h:{h}%">
+            {picture}
+          </a>""")
         spreads.append(f"""
-      <div class="spread">{''.join(plates)}
-      </div>""")
-    parts = [head(f"{z['title']} — {BRAND}", f"{z['title']} — a photography project by {BRAND}.",
-                  serif=True, body_class="proj"),
-             header("projects"),
-             f"""
-  <main>
-    <h1 class="serif zine-title">{title}</h1>
-    <div class="zine">{''.join(spreads)}
-    </div>""",
-             contact() + "\n  </main>",
-             footer(),
-             lightbox()]
-    return "".join(parts)
+        <div class="spread">{''.join(plates)}
+        </div>""")
+    main = f"""
+      <h1 class="page-title serif">{title}</h1>
+      <div class="zine">{''.join(spreads)}
+      </div>"""
+    return page(f"{z['title']} — {BRAND}", f"{z['title']} — a photography project by {BRAND}.",
+                main, current=z["slug"], viewer=True)
 
-def render_works():
-    """Works: the years, each a drop-down onto that year's shoots."""
-    parts = [head(f"Works — {BRAND}", f"Works by {BRAND}, by year."),
-             header("works"),
-             """
-  <main>
-    <div class="page-head reveal">
-      <h1 class="page-head__title">Works</h1>
-    </div>
-    <div class="index">""",
-             years_menu(ids=True),
-             "\n    </div>\n" + contact() + "\n  </main>"]
-    parts.append(footer())
-    parts.append('\n  <script src="script.js"></script>\n</body>\n</html>\n')
-    return "".join(parts)
+def render_project(p):
+    """One shoot: every photo whole, in a single column, in `images` order."""
+    title = html.escape(p["title"])
+    shots = []
+    for i, img in enumerate(p["images"]):
+        width, height = jpeg_size(f"assets/full/{img}.jpg")
+        small, _ = jpeg_size(f"assets/thumb/{img}.jpg")
+        load = "" if i == 0 else ' loading="lazy"'
+        sizes = f"(max-width: 720px) 90vw, {70 if width > height else 40}vw"
+        shots.append(f"""
+        <a class="shot" href="assets/full/{img}.jpg" data-full="assets/full/{img}.jpg" style="--ar:{width / height:.4f}">
+          <img src="assets/full/{img}.jpg" srcset="assets/thumb/{img}.jpg {small}w, assets/full/{img}.jpg {width}w"
+               sizes="{sizes}" width="{width}" height="{height}" alt="{title} — {i + 1}"{load} />
+        </a>""")
+    main = f"""
+      <h1 class="page-title serif">{title} <span>{p['date'][:4]}</span></h1>
+      <div class="shots">{''.join(shots)}
+      </div>"""
+    return page(f"{p['title']} — {BRAND}", f"{p['title']} — photography by {BRAND}.",
+                main, current=p["slug"], viewer=True)
 
-def render_redirect(to):
-    """A page that used to exist (Archive, Portraits, Travel, Misc) and now points at `to`."""
+def render_redirect():
+    """A page that used to exist (Works, Archive, Portraits, Travel, Misc). The list it held is
+    now in the sidebar, so send people home with Works open (works.html#2024 keeps its year)."""
+    to = "index.html#works"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <title>{BRAND}</title>
   <meta name="robots" content="noindex" />
-  <link rel="canonical" href="{to}" />
+  <link rel="canonical" href="index.html" />
   <meta http-equiv="refresh" content="0; url={to}" />
-  <script>location.replace("{to}");</script>
+  <script>location.replace("index.html" + (location.hash || "#works"));</script>
 </head>
-<body><a href="{to}">{to}</a></body>
+<body><a href="{to}">{BRAND}</a></body>
 </html>
 """
 
-def render_project(p):
-    """One shoot: the breadcrumb, then every photo in the grid, in `images` order."""
-    year = p["date"][:4]
-    figs = []
-    for i, img in enumerate(p["images"]):
-        # The opening photo comes from the large file: it is on screen at once, and a
-        # landscape frame cropped to 4:5 from the small one would look soft.
-        size, load = ("full", "") if i == 0 else ("thumb", "" if i == 1 else ' loading="lazy"')
-        figs.append(f"""
-        <figure class="shot reveal" data-full="assets/full/{img}.jpg">
-          <img src="assets/{size}/{img}.jpg"{load} width="800" height="1000"
-               alt="{html.escape(p['title'])} — {i + 1}" />
-        </figure>""")
-    parts = [head(f"{p['title']} — {BRAND}",
-                  f"{p['title']} — photography by {BRAND}."),
-             header("works"),
-             f"""
-  <main>
-    <h1 class="sr-only">{html.escape(p['title'])} — {year} — {BRAND}</h1>
-    <p class="breadcrumb">
-      <a href="works.html">Works</a><span>/</span><a href="works.html#{year}">{year}</a><span>/</span>{html.escape(p['title'])}
-    </p>
-    <section class="work{' work--even' if len(p['images']) % 2 == 0 else ''}">
-      <div class="gallery" id="gallery">{''.join(figs)}
-      </div>
-    </section>""",
-             contact() + "\n  </main>",
-             footer(),
-             lightbox()]
-    return "".join(parts)
-
 def main():
-    written = []
-    with open("index.html", "w") as f:
-        f.write(render_home())
-    written.append("index.html")
-    with open("works.html", "w") as f:
-        f.write(render_works())
-    written.append("works.html")
-    for old in ("archive", "portraits", "travel", "misc"):
-        with open(f"{old}.html", "w") as f:
-            f.write(render_redirect("works.html"))
-        written.append(f"{old}.html")
+    pages = {"index.html": render_home()}
+    for old in ("works", "archive", "portraits", "travel", "misc"):
+        pages[f"{old}.html"] = render_redirect()
     for z in ZINES:
-        fn = f"{z['slug']}.html"
-        with open(fn, "w") as f:
-            f.write(render_zine(z))
-        written.append(fn)
+        pages[f"{z['slug']}.html"] = render_zine(z)
     for p in PROJECTS:
-        fn = f"{p['slug']}.html"
-        with open(fn, "w") as f:
-            f.write(render_project(p))
-        written.append(fn)
-    print(f"Generated {len(written)} pages:")
-    for w in written:
-        print("  " + w)
+        pages[f"{p['slug']}.html"] = render_project(p)
+    for name, text in pages.items():
+        with open(name, "w") as f:
+            f.write(text)
+    print(f"Generated {len(pages)} pages:")
+    for name in pages:
+        print("  " + name)
 
 if __name__ == "__main__":
     main()

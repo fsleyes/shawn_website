@@ -9,173 +9,182 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" />
 </head>
-<body class="proj">
+<body>
   <header class="site-header" id="top">
-    <a class="wordmark" href="index.html" aria-label="Shawn Wang — home">
-      Shawn<span class="wordmark__thin">Wang</span>
-    </a>
+    <a class="wordmark" href="index.html" aria-label="Shawn Wang — home">Shawn Wang</a>
     <nav class="nav" aria-label="Primary">
-      <a class="nav__link" href="index.html" aria-current="page">Projects</a>
-      <div class="nav__item">
-        <a class="nav__link" href="works.html">Works</a>
-        <div class="nav__panel" aria-label="Works by year">
-      <details class="year">
-        <summary>2026</summary>
-        <ul>
-          <li><a href="blur.html">Blur</a></li>
-          <li><a href="xinjiang.html">Xinjiang</a></li>
-        </ul>
-      </details>
-      <details class="year">
-        <summary>2025</summary>
-        <ul>
-          <li><a href="lighthouse-bell-works.html">Lighthouse &amp; Bell Works</a></li>
-        </ul>
-      </details>
-      <details class="year">
-        <summary>2024</summary>
-        <ul>
-          <li><a href="asia.html">Asia</a></li>
-          <li><a href="idaho.html">Idaho</a></li>
-          <li><a href="boise.html">Boise</a></li>
-          <li><a href="bathroom-lights.html">Bathroom Lights</a></li>
-          <li><a href="palos-verdes.html">Palos Verdes</a></li>
-          <li><a href="studio.html">Studio</a></li>
-          <li><a href="dunes.html">Dunes</a></li>
-          <li><a href="beach.html">Beach</a></li>
-        </ul>
-      </details>
-      <details class="year">
-        <summary>2023</summary>
-        <ul>
-          <li><a href="seattle.html">Seattle</a></li>
-          <li><a href="paint.html">Paint</a></li>
-          <li><a href="orange-tree.html">Orange Tree</a></li>
-          <li><a href="poppies.html">Poppies</a></li>
-        </ul>
-      </details>
-      <details class="year">
-        <summary>2022</summary>
-        <ul>
-          <li><a href="home.html">Home</a></li>
-          <li><a href="iceland.html">Iceland</a></li>
-          <li><a href="salton-sea.html">Salton Sea</a></li>
-        </ul>
-      </details>
-        </div>
-      </div>
+      <a class="nav__link" href="index.html" aria-current="true">Photography</a>
       <a class="nav__link" href="#contact">Contact</a>
     </nav>
   </header>
-  <main>
-    <h1 class="serif zine-title">Scenic Area</h1>
-    <div class="zine">
-      <div class="spread">
-        <a class="plate" href="assets/full/scenic-01.jpg" data-full="assets/full/scenic-01.jpg"
-           style="--x:57.278%;--y:11.574%;--w:36.0%;--h:75.0%">
-          <img src="assets/full/scenic-01.jpg" srcset="assets/thumb/scenic-01.jpg 680w, assets/full/scenic-01.jpg 1201w" sizes="(max-width: 720px) 90vw, 36vw" width="389" height="486" alt="Scenic Area — 1" />
-        </a>
+  <div class="shell">
+    <nav class="side" aria-label="Photography">
+      <details class="side__group side__group--projects" id="side-projects" open>
+        <summary class="side__label">Projects</summary>
+        <ul>
+            <li><a class="side__name serif" href="please-be-seated.html">Please Be Seated</a></li>
+            <li><a class="side__name serif" href="scenic-area.html" aria-current="page">Scenic Area</a></li>
+            <li><a class="side__name serif" href="general-public.html">General Public</a></li>
+            <li><a class="side__name serif" href="be-right-back.html">Be Right Back</a></li>
+        </ul>
+      </details>
+      <details class="side__group side__group--works" id="side-works">
+        <summary class="side__label">Works</summary>
+        <div class="side__years">
+            <details class="year" id="year-2026" name="year">
+              <summary>2026</summary>
+              <ul>
+                <li><a class="side__name serif" href="blur.html" data-peek="assets/full/blur-01.jpg">Blur</a></li>
+                <li><a class="side__name serif" href="xinjiang.html" data-peek="assets/full/xinjiang-01.jpg">Xinjiang</a></li>
+              </ul>
+            </details>
+            <details class="year" id="year-2025" name="year">
+              <summary>2025</summary>
+              <ul>
+                <li><a class="side__name serif" href="lighthouse-bell-works.html" data-peek="assets/full/lighthouse-09.jpg">Lighthouse &amp; Bell Works</a></li>
+              </ul>
+            </details>
+            <details class="year" id="year-2024" name="year">
+              <summary>2024</summary>
+              <ul>
+                <li><a class="side__name serif" href="asia.html" data-peek="assets/full/asia-02.jpg">Asia</a></li>
+                <li><a class="side__name serif" href="idaho.html" data-peek="assets/full/idaho-01.jpg">Idaho</a></li>
+                <li><a class="side__name serif" href="boise.html" data-peek="assets/full/boise-01.jpg">Boise</a></li>
+                <li><a class="side__name serif" href="bathroom-lights.html" data-peek="assets/full/bathroom-04.jpg">Bathroom Lights</a></li>
+                <li><a class="side__name serif" href="palos-verdes.html" data-peek="assets/full/palos-05.jpg">Palos Verdes</a></li>
+                <li><a class="side__name serif" href="studio.html" data-peek="assets/full/studio-01.jpg">Studio</a></li>
+                <li><a class="side__name serif" href="dunes.html" data-peek="assets/full/dunes-05.jpg">Dunes</a></li>
+                <li><a class="side__name serif" href="beach.html" data-peek="assets/full/claire-02.jpg">Beach</a></li>
+              </ul>
+            </details>
+            <details class="year" id="year-2023" name="year">
+              <summary>2023</summary>
+              <ul>
+                <li><a class="side__name serif" href="seattle.html" data-peek="assets/full/seattle-04.jpg">Seattle</a></li>
+                <li><a class="side__name serif" href="paint.html" data-peek="assets/full/paint-02.jpg">Paint</a></li>
+                <li><a class="side__name serif" href="orange-tree.html" data-peek="assets/full/orangetree-01.jpg">Orange Tree</a></li>
+                <li><a class="side__name serif" href="poppies.html" data-peek="assets/full/poppies-01.jpg">Poppies</a></li>
+              </ul>
+            </details>
+            <details class="year" id="year-2022" name="year">
+              <summary>2022</summary>
+              <ul>
+                <li><a class="side__name serif" href="home.html" data-peek="assets/full/home-09.jpg">Home</a></li>
+                <li><a class="side__name serif" href="iceland.html" data-peek="assets/full/iceland-11.jpg">Iceland</a></li>
+                <li><a class="side__name serif" href="salton-sea.html" data-peek="assets/full/salton-07.jpg">Salton Sea</a></li>
+              </ul>
+            </details>
+        </div>
+      </details>
+    </nav>
+    <main class="content">
+      <h1 class="page-title serif">Scenic Area</h1>
+      <div class="zine">
+        <div class="spread">
+          <a class="plate" href="assets/full/scenic-01.jpg" data-full="assets/full/scenic-01.jpg"
+             style="--x:57.278%;--y:11.574%;--w:36.0%;--h:75.0%">
+            <img src="assets/full/scenic-01.jpg" srcset="assets/thumb/scenic-01.jpg 680w, assets/full/scenic-01.jpg 1201w" sizes="(max-width: 720px) 90vw, 29vw" width="389" height="486" alt="Scenic Area — 1" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/scenic-02.jpg" data-full="assets/full/scenic-02.jpg"
+             style="--x:8.522%;--y:8.574%;--w:32.4%;--h:81.0%">
+            <img src="assets/full/scenic-02.jpg" srcset="assets/thumb/scenic-02.jpg 567w, assets/full/scenic-02.jpg 1000w" sizes="(max-width: 720px) 90vw, 26vw" width="350" height="525" alt="Scenic Area — 2" loading="lazy" />
+          </a>
+          <a class="plate" href="assets/full/scenic-03.jpg" data-full="assets/full/scenic-03.jpg"
+             style="--x:55.838%;--y:8.574%;--w:38.88%;--h:81.0%">
+            <img src="assets/full/scenic-03.jpg" srcset="assets/thumb/scenic-03.jpg 680w, assets/full/scenic-03.jpg 1200w" sizes="(max-width: 720px) 90vw, 31vw" width="420" height="525" alt="Scenic Area — 3" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/scenic-04.jpg" data-full="assets/full/scenic-04.jpg"
+             style="--x:8.164%;--y:14.574%;--w:33.117%;--h:69.0%">
+            <img src="assets/full/scenic-04.jpg" srcset="assets/thumb/scenic-04.jpg 681w, assets/full/scenic-04.jpg 1201w" sizes="(max-width: 720px) 90vw, 26vw" width="358" height="447" alt="Scenic Area — 4" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/xinjiang-11.jpg" data-full="assets/full/xinjiang-11.jpg"
+             style="--x:55.118%;--y:7.074%;--w:40.32%;--h:84.0%">
+            <img src="assets/full/xinjiang-11.jpg" srcset="assets/thumb/xinjiang-11.jpg 680w, assets/full/xinjiang-11.jpg 1199w" sizes="(max-width: 720px) 90vw, 32vw" width="435" height="544" alt="Scenic Area — 5" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/xinjiang-12.jpg" data-full="assets/full/xinjiang-12.jpg"
+             style="--x:8.722%;--y:9.074%;--w:32.0%;--h:80.0%">
+            <img src="assets/full/xinjiang-12.jpg" srcset="assets/thumb/xinjiang-12.jpg 568w, assets/full/xinjiang-12.jpg 1002w" sizes="(max-width: 720px) 90vw, 26vw" width="346" height="518" alt="Scenic Area — 6" loading="lazy" />
+          </a>
+          <a class="plate" href="assets/full/scenic-07.jpg" data-full="assets/full/scenic-07.jpg"
+             style="--x:59.278%;--y:9.074%;--w:32.0%;--h:80.0%">
+            <img src="assets/full/scenic-07.jpg" srcset="assets/thumb/scenic-07.jpg 568w, assets/full/scenic-07.jpg 1002w" sizes="(max-width: 720px) 90vw, 26vw" width="346" height="518" alt="Scenic Area — 7" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/scenic-08.jpg" data-full="assets/full/scenic-08.jpg"
+             style="--x:6.003%;--y:10.074%;--w:37.438%;--h:78.0%">
+            <img src="assets/full/scenic-08.jpg" srcset="assets/thumb/scenic-08.jpg 680w, assets/full/scenic-08.jpg 1200w" sizes="(max-width: 720px) 90vw, 30vw" width="404" height="505" alt="Scenic Area — 8" loading="lazy" />
+          </a>
+          <a class="plate" href="assets/full/scenic-09.jpg" data-full="assets/full/scenic-09.jpg"
+             style="--x:56.558%;--y:10.074%;--w:37.44%;--h:78.0%">
+            <img src="assets/full/scenic-09.jpg" srcset="assets/thumb/scenic-09.jpg 680w, assets/full/scenic-09.jpg 1200w" sizes="(max-width: 720px) 90vw, 30vw" width="404" height="505" alt="Scenic Area — 9" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/scenic-10.jpg" data-full="assets/full/scenic-10.jpg"
+             style="--x:5.042%;--y:8.074%;--w:39.36%;--h:82.0%">
+            <img src="assets/full/scenic-10.jpg" srcset="assets/thumb/scenic-10.jpg 680w, assets/full/scenic-10.jpg 1201w" sizes="(max-width: 720px) 90vw, 31vw" width="425" height="531" alt="Scenic Area — 10" loading="lazy" />
+          </a>
+          <a class="plate" href="assets/full/scenic-11.jpg" data-full="assets/full/scenic-11.jpg"
+             style="--x:55.599%;--y:8.074%;--w:39.358%;--h:82.0%">
+            <img src="assets/full/scenic-11.jpg" srcset="assets/thumb/scenic-11.jpg 680w, assets/full/scenic-11.jpg 1201w" sizes="(max-width: 720px) 90vw, 31vw" width="425" height="531" alt="Scenic Area — 11" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/xinjiang-08.jpg" data-full="assets/full/xinjiang-08.jpg"
+             style="--x:5.762%;--y:9.574%;--w:37.92%;--h:79.0%">
+            <img src="assets/full/xinjiang-08.jpg" srcset="assets/thumb/xinjiang-08.jpg 681w, assets/full/xinjiang-08.jpg 1201w" sizes="(max-width: 720px) 90vw, 30vw" width="410" height="512" alt="Scenic Area — 12" loading="lazy" />
+          </a>
+          <a class="plate" href="assets/full/xinjiang-19.jpg" data-full="assets/full/xinjiang-19.jpg"
+             style="--x:56.318%;--y:9.574%;--w:37.92%;--h:79.0%">
+            <img src="assets/full/xinjiang-19.jpg" srcset="assets/thumb/xinjiang-19.jpg 681w, assets/full/xinjiang-19.jpg 1201w" sizes="(max-width: 720px) 90vw, 30vw" width="410" height="512" alt="Scenic Area — 13" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/scenic-14.jpg" data-full="assets/full/scenic-14.jpg"
+             style="--x:10.082%;--y:18.574%;--w:29.28%;--h:61.0%">
+            <img src="assets/full/scenic-14.jpg" srcset="assets/thumb/scenic-14.jpg 680w, assets/full/scenic-14.jpg 1200w" sizes="(max-width: 720px) 90vw, 23vw" width="316" height="395" alt="Scenic Area — 14" loading="lazy" />
+          </a>
+          <a class="plate" href="assets/full/xinjiang-07.jpg" data-full="assets/full/xinjiang-07.jpg"
+             style="--x:56.317%;--y:9.574%;--w:37.922%;--h:79.0%">
+            <img src="assets/full/xinjiang-07.jpg" srcset="assets/thumb/xinjiang-07.jpg 681w, assets/full/xinjiang-07.jpg 1201w" sizes="(max-width: 720px) 90vw, 30vw" width="410" height="512" alt="Scenic Area — 15" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/scenic-16.jpg" data-full="assets/full/scenic-16.jpg"
+             style="--x:6.962%;--y:12.074%;--w:35.52%;--h:74.0%">
+            <img src="assets/full/scenic-16.jpg" srcset="assets/thumb/scenic-16.jpg 680w, assets/full/scenic-16.jpg 1200w" sizes="(max-width: 720px) 90vw, 28vw" width="384" height="480" alt="Scenic Area — 16" loading="lazy" />
+          </a>
+          <a class="plate" href="assets/full/xinjiang-15.jpg" data-full="assets/full/xinjiang-15.jpg"
+             style="--x:57.518%;--y:12.074%;--w:35.52%;--h:74.0%">
+            <img src="assets/full/xinjiang-15.jpg" srcset="assets/thumb/xinjiang-15.jpg 680w, assets/full/xinjiang-15.jpg 1200w" sizes="(max-width: 720px) 90vw, 28vw" width="384" height="480" alt="Scenic Area — 17" loading="lazy" />
+          </a>
+        </div>
+        <div class="spread">
+          <a class="plate" href="assets/full/scenic-18.jpg" data-full="assets/full/scenic-18.jpg"
+             style="--x:5.522%;--y:9.074%;--w:38.4%;--h:80.0%">
+            <img src="assets/full/scenic-18.jpg" srcset="assets/thumb/scenic-18.jpg 681w, assets/full/scenic-18.jpg 1202w" sizes="(max-width: 720px) 90vw, 31vw" width="415" height="518" alt="Scenic Area — 18" loading="lazy" />
+          </a>
+          <a class="plate" href="assets/full/scenic-19.jpg" data-full="assets/full/scenic-19.jpg"
+             style="--x:56.078%;--y:9.074%;--w:38.4%;--h:80.0%">
+            <img src="assets/full/scenic-19.jpg" srcset="assets/thumb/scenic-19.jpg 681w, assets/full/scenic-19.jpg 1202w" sizes="(max-width: 720px) 90vw, 31vw" width="415" height="518" alt="Scenic Area — 19" loading="lazy" />
+          </a>
+        </div>
       </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/scenic-02.jpg" data-full="assets/full/scenic-02.jpg"
-           style="--x:8.522%;--y:8.574%;--w:32.4%;--h:81.0%">
-          <img src="assets/full/scenic-02.jpg" srcset="assets/thumb/scenic-02.jpg 567w, assets/full/scenic-02.jpg 1000w" sizes="(max-width: 720px) 90vw, 32vw" width="350" height="525" alt="Scenic Area — 2" loading="lazy" />
-        </a>
-        <a class="plate" href="assets/full/scenic-03.jpg" data-full="assets/full/scenic-03.jpg"
-           style="--x:55.838%;--y:8.574%;--w:38.88%;--h:81.0%">
-          <img src="assets/full/scenic-03.jpg" srcset="assets/thumb/scenic-03.jpg 680w, assets/full/scenic-03.jpg 1200w" sizes="(max-width: 720px) 90vw, 39vw" width="420" height="525" alt="Scenic Area — 3" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/scenic-04.jpg" data-full="assets/full/scenic-04.jpg"
-           style="--x:8.164%;--y:14.574%;--w:33.117%;--h:69.0%">
-          <img src="assets/full/scenic-04.jpg" srcset="assets/thumb/scenic-04.jpg 681w, assets/full/scenic-04.jpg 1201w" sizes="(max-width: 720px) 90vw, 33vw" width="358" height="447" alt="Scenic Area — 4" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/xinjiang-11.jpg" data-full="assets/full/xinjiang-11.jpg"
-           style="--x:55.118%;--y:7.074%;--w:40.32%;--h:84.0%">
-          <img src="assets/full/xinjiang-11.jpg" srcset="assets/thumb/xinjiang-11.jpg 680w, assets/full/xinjiang-11.jpg 1199w" sizes="(max-width: 720px) 90vw, 40vw" width="435" height="544" alt="Scenic Area — 5" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/xinjiang-12.jpg" data-full="assets/full/xinjiang-12.jpg"
-           style="--x:8.722%;--y:9.074%;--w:32.0%;--h:80.0%">
-          <img src="assets/full/xinjiang-12.jpg" srcset="assets/thumb/xinjiang-12.jpg 568w, assets/full/xinjiang-12.jpg 1002w" sizes="(max-width: 720px) 90vw, 32vw" width="346" height="518" alt="Scenic Area — 6" loading="lazy" />
-        </a>
-        <a class="plate" href="assets/full/scenic-07.jpg" data-full="assets/full/scenic-07.jpg"
-           style="--x:59.278%;--y:9.074%;--w:32.0%;--h:80.0%">
-          <img src="assets/full/scenic-07.jpg" srcset="assets/thumb/scenic-07.jpg 568w, assets/full/scenic-07.jpg 1002w" sizes="(max-width: 720px) 90vw, 32vw" width="346" height="518" alt="Scenic Area — 7" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/scenic-08.jpg" data-full="assets/full/scenic-08.jpg"
-           style="--x:6.003%;--y:10.074%;--w:37.438%;--h:78.0%">
-          <img src="assets/full/scenic-08.jpg" srcset="assets/thumb/scenic-08.jpg 680w, assets/full/scenic-08.jpg 1200w" sizes="(max-width: 720px) 90vw, 37vw" width="404" height="505" alt="Scenic Area — 8" loading="lazy" />
-        </a>
-        <a class="plate" href="assets/full/scenic-09.jpg" data-full="assets/full/scenic-09.jpg"
-           style="--x:56.558%;--y:10.074%;--w:37.44%;--h:78.0%">
-          <img src="assets/full/scenic-09.jpg" srcset="assets/thumb/scenic-09.jpg 680w, assets/full/scenic-09.jpg 1200w" sizes="(max-width: 720px) 90vw, 37vw" width="404" height="505" alt="Scenic Area — 9" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/scenic-10.jpg" data-full="assets/full/scenic-10.jpg"
-           style="--x:5.042%;--y:8.074%;--w:39.36%;--h:82.0%">
-          <img src="assets/full/scenic-10.jpg" srcset="assets/thumb/scenic-10.jpg 680w, assets/full/scenic-10.jpg 1201w" sizes="(max-width: 720px) 90vw, 39vw" width="425" height="531" alt="Scenic Area — 10" loading="lazy" />
-        </a>
-        <a class="plate" href="assets/full/scenic-11.jpg" data-full="assets/full/scenic-11.jpg"
-           style="--x:55.599%;--y:8.074%;--w:39.358%;--h:82.0%">
-          <img src="assets/full/scenic-11.jpg" srcset="assets/thumb/scenic-11.jpg 680w, assets/full/scenic-11.jpg 1201w" sizes="(max-width: 720px) 90vw, 39vw" width="425" height="531" alt="Scenic Area — 11" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/xinjiang-08.jpg" data-full="assets/full/xinjiang-08.jpg"
-           style="--x:5.762%;--y:9.574%;--w:37.92%;--h:79.0%">
-          <img src="assets/full/xinjiang-08.jpg" srcset="assets/thumb/xinjiang-08.jpg 681w, assets/full/xinjiang-08.jpg 1201w" sizes="(max-width: 720px) 90vw, 38vw" width="410" height="512" alt="Scenic Area — 12" loading="lazy" />
-        </a>
-        <a class="plate" href="assets/full/xinjiang-19.jpg" data-full="assets/full/xinjiang-19.jpg"
-           style="--x:56.318%;--y:9.574%;--w:37.92%;--h:79.0%">
-          <img src="assets/full/xinjiang-19.jpg" srcset="assets/thumb/xinjiang-19.jpg 681w, assets/full/xinjiang-19.jpg 1201w" sizes="(max-width: 720px) 90vw, 38vw" width="410" height="512" alt="Scenic Area — 13" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/scenic-14.jpg" data-full="assets/full/scenic-14.jpg"
-           style="--x:10.082%;--y:18.574%;--w:29.28%;--h:61.0%">
-          <img src="assets/full/scenic-14.jpg" srcset="assets/thumb/scenic-14.jpg 680w, assets/full/scenic-14.jpg 1200w" sizes="(max-width: 720px) 90vw, 29vw" width="316" height="395" alt="Scenic Area — 14" loading="lazy" />
-        </a>
-        <a class="plate" href="assets/full/xinjiang-07.jpg" data-full="assets/full/xinjiang-07.jpg"
-           style="--x:56.317%;--y:9.574%;--w:37.922%;--h:79.0%">
-          <img src="assets/full/xinjiang-07.jpg" srcset="assets/thumb/xinjiang-07.jpg 681w, assets/full/xinjiang-07.jpg 1201w" sizes="(max-width: 720px) 90vw, 38vw" width="410" height="512" alt="Scenic Area — 15" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/scenic-16.jpg" data-full="assets/full/scenic-16.jpg"
-           style="--x:6.962%;--y:12.074%;--w:35.52%;--h:74.0%">
-          <img src="assets/full/scenic-16.jpg" srcset="assets/thumb/scenic-16.jpg 680w, assets/full/scenic-16.jpg 1200w" sizes="(max-width: 720px) 90vw, 36vw" width="384" height="480" alt="Scenic Area — 16" loading="lazy" />
-        </a>
-        <a class="plate" href="assets/full/xinjiang-15.jpg" data-full="assets/full/xinjiang-15.jpg"
-           style="--x:57.518%;--y:12.074%;--w:35.52%;--h:74.0%">
-          <img src="assets/full/xinjiang-15.jpg" srcset="assets/thumb/xinjiang-15.jpg 680w, assets/full/xinjiang-15.jpg 1200w" sizes="(max-width: 720px) 90vw, 36vw" width="384" height="480" alt="Scenic Area — 17" loading="lazy" />
-        </a>
-      </div>
-      <div class="spread">
-        <a class="plate" href="assets/full/scenic-18.jpg" data-full="assets/full/scenic-18.jpg"
-           style="--x:5.522%;--y:9.074%;--w:38.4%;--h:80.0%">
-          <img src="assets/full/scenic-18.jpg" srcset="assets/thumb/scenic-18.jpg 681w, assets/full/scenic-18.jpg 1202w" sizes="(max-width: 720px) 90vw, 38vw" width="415" height="518" alt="Scenic Area — 18" loading="lazy" />
-        </a>
-        <a class="plate" href="assets/full/scenic-19.jpg" data-full="assets/full/scenic-19.jpg"
-           style="--x:56.078%;--y:9.074%;--w:38.4%;--h:80.0%">
-          <img src="assets/full/scenic-19.jpg" srcset="assets/thumb/scenic-19.jpg 681w, assets/full/scenic-19.jpg 1202w" sizes="(max-width: 720px) 90vw, 38vw" width="415" height="518" alt="Scenic Area — 19" loading="lazy" />
-        </a>
-      </div>
-    </div>
-    <section class="contact" id="contact">
-      <div class="contact__inner reveal">
-        <p class="eyebrow">Contact</p>
-        <a class="contact__email" href="mailto:shawn.wang.1667@gmail.com">shawn.wang.1667@gmail.com</a>
-      </div>
-    </section>
-  </main>
+    </main>
+  </div>
+  <section class="contact" id="contact">
+    <p class="eyebrow">Contact</p>
+    <a class="contact__email" href="mailto:shawn.wang.1667@gmail.com">shawn.wang.1667@gmail.com</a>
+  </section>
   <footer class="site-footer">
     <span>&copy; <span id="year"></span> Shawn Wang</span>
     <a href="#top">Back to top &uarr;</a>
