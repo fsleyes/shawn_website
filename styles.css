@@ -110,9 +110,14 @@ a:focus-visible, summary:focus-visible { outline: 1px solid var(--ink); outline-
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  transition: opacity 0.3s var(--ease);
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
 }
-.side__label:hover { opacity: 0.55; }
+/* the section you're in is black, the other one grey */
+.side__group.is-active > .side__label { color: var(--ink); }
+@media (hover: hover) {
+  .side__label:hover { color: var(--ink); }
+}
 .side__group--projects { margin-bottom: 16px; }
 .side__group > ul, .side__years { padding-bottom: 6px; }
 

@@ -26,6 +26,8 @@ should be barely noticeable. When in doubt, leave it out.
   - Works → years (newest first) → shoot names. One year open at a time.
 - The two words only fold and unfold; they never leave the page. The name and Photography
   are the way back to the covers.
+- The section you're in is black and the other grey: home and project pages are Projects,
+  shoot pages are Works, and unfolding the other word moves the black to it.
 - On arrival both are folded. On a project or shoot page, its branch is open and its name
   is black (on phones the sidebar stays folded so the photos come first).
 - A new *kind* of work (writing, film, code…) gets its own item in the top bar, with its

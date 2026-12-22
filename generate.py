@@ -236,6 +236,11 @@ def sidebar(current=None):
         return (f'<li><a class="side__name serif" href="{slug}.html"{data}{here}>'
                 f'{html.escape(title)}</a></li>')
 
+    # the section you're in is black: Works on a shoot page, otherwise Projects
+    in_works = any(p['slug'] == current for p in PROJECTS)
+    def active(on):
+        return " is-active" if on else ""
+
     projects = "".join(f"\n            {link(z['slug'], z['title'])}" for z in ZINES)
     years = []
     for year, shoots in shoots_by_year().items():
@@ -250,12 +255,12 @@ def sidebar(current=None):
             </details>""")
     return f"""
     <nav class="side" aria-label="Photography">
-      <details class="side__group side__group--projects" id="side-projects"{opened(any(z['slug'] == current for z in ZINES))}>
+      <details class="side__group side__group--projects{active(not in_works)}" id="side-projects"{opened(any(z['slug'] == current for z in ZINES))}>
         <summary class="side__label">Projects</summary>
         <ul>{projects}
         </ul>
       </details>
-      <details class="side__group side__group--works" id="side-works"{opened(any(p['slug'] == current for p in PROJECTS))}>
+      <details class="side__group side__group--works{active(in_works)}" id="side-works"{opened(any(p['slug'] == current for p in PROJECTS))}>
         <summary class="side__label">Works</summary>
         <div class="side__years">{''.join(years)}
         </div>

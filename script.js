@@ -26,10 +26,19 @@
       });
     });
 
-    // on a phone the two sit side by side, so opening one closes the other
+    // The section you're in is black and the other grey. Unfolding a word moves you into it;
+    // with both folded again, it's back to the section of the page.
+    var pageGroup = works.classList.contains("is-active") ? works : projects;
+    var activate = function (group) {
+      projects.classList.toggle("is-active", group === projects);
+      works.classList.toggle("is-active", group === works);
+    };
     [projects, works].forEach(function (group) {
       group.addEventListener("toggle", function () {
-        if (phone.matches && group.open) (group === projects ? works : projects).open = false;
+        var other = group === projects ? works : projects;
+        // on a phone the two sit side by side, so opening one closes the other
+        if (phone.matches && group.open) other.open = false;
+        activate(group.open ? group : other.open ? other : pageGroup);
       });
     });
 
