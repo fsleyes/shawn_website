@@ -352,15 +352,22 @@ a:focus-visible, summary:focus-visible { outline: 1px solid var(--ink); outline-
   .nav { gap: 16px; font-size: 11px; letter-spacing: 0.12em; }
 
   .shell { display: flex; flex-direction: column; min-height: 0; }
-  .side { position: static; max-height: none; overflow: visible; padding-top: 4px; padding-bottom: 0; }
-  .side__group--projects { margin-bottom: 6px; }
+  /* Projects and Works side by side; whichever is open lists its names underneath */
+  .side {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);   /* fixed, so Works never jumps sideways */
+    align-items: start;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-top: 0;
+    padding-bottom: 6px;
+  }
+  .side__group { min-width: 0; }
+  .side__group--projects { margin-bottom: 0; }
+  .side__label { padding: 10px 0; }              /* easier to tap */
   .side__name { font-size: 23px; }
-
-  /* on the home page the sidebar splits: Projects above the covers, Works below them */
-  .home .side { display: contents; }
-  .home .side__group--projects { order: 1; margin: 6px 0 10px; }
-  .home .content { order: 2; }
-  .home .side__group--works { order: 3; padding: 26px 0 8px; }
+  .side__group--projects .side__name { max-width: none; }   /* may run under the empty column */
 
   .landing { height: auto; min-height: 0; padding-bottom: 0; }
   .covers { max-width: none; }

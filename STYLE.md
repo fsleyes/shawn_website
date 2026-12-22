@@ -22,8 +22,10 @@ should be barely noticeable. When in doubt, leave it out.
 
 - Top bar: the name (goes home), **Photography**, **Contact**. Nothing else.
 - Sidebar, on every page: two words, **Projects** and **Works**. Everything unfolds from them.
-  - Projects → the project names. From any other page it also returns to the covers.
+  - Projects → the project names.
   - Works → years (newest first) → shoot names. One year open at a time.
+- The two words only fold and unfold; they never leave the page. The name and Photography
+  are the way back to the covers.
 - On arrival both are folded. On a project or shoot page, its branch is open and its name
   is black (on phones the sidebar stays folded so the photos come first).
 - A new *kind* of work (writing, film, code…) gets its own item in the top bar, with its
@@ -65,7 +67,8 @@ No accent colour. The photographs are the colour. The full-screen viewer is near
 - Shoot pages: one centred column, 110px between photos, each no taller than the window.
 - Project pages: each spread keeps the zine's 5:3 page and placement; 72px between
   spreads. On phones the photos stack in reading order.
-- Under 720px the sidebar splits on the home page: Projects above the covers, Works below.
+- Under 720px Projects and Works sit side by side above the page, and opening one closes the
+  other.
 
 ## Behaviour
 

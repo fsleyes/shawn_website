@@ -26,15 +26,15 @@
       });
     });
 
-    if (!landing) {
-      // away from home, "Projects" takes you to the covers, with the names open
-      projects.querySelector("summary").addEventListener("click", function (e) {
-        e.preventDefault();
-        window.location.href = "index.html#projects";
+    // on a phone the two sit side by side, so opening one closes the other
+    [projects, works].forEach(function (group) {
+      group.addEventListener("toggle", function () {
+        if (phone.matches && group.open) (group === projects ? works : projects).open = false;
       });
-      // on a phone, start folded so the photos come first
-      if (phone.matches) { projects.open = false; works.open = false; }
-    }
+    });
+
+    // on a phone, inner pages start folded so the photos come first
+    if (!landing && phone.matches) { projects.open = false; works.open = false; }
 
     // index.html#projects, #works or #2024 arrives with that branch open
     var openFromHash = function () {
@@ -42,10 +42,7 @@
       if (hash === "projects") projects.open = true;
       var year = /^\d{4}$/.test(hash) ? document.getElementById("year-" + hash) : null;
       if (year) year.open = true;
-      if (hash === "works" || year) {
-        works.open = true;
-        if (phone.matches) works.scrollIntoView();
-      }
+      if (hash === "works" || year) works.open = true;
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
